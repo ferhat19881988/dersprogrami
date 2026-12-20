@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14243c">
 <meta name="color-scheme" content="light">
-<title>Fenomen • Ders Görevlendirme v1.03</title>
+<title>Fenomen • Ders Görevlendirme v1.04</title>
 <style>
 :root{--navy:#14243c;--navy2:#203957;--bg:#eef2f8;--panel:#fff;--ink:#1a2d45;--muted:#6a7b90;--line:#d9e3ee;--blue:#315aa5;--teal:#087e78;--red:#b83348;--amber:#a86b12;--shadow:0 3px 0 #d9e3ee,0 5px 14px #1a355b0f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font:14px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);height:100dvh;overflow:hidden}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3b9af2;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.55}button:active:not(:disabled){transform:translateY(1px)}[hidden]{display:none!important}.app{height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
 .top{display:flex;align-items:center;gap:9px;background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:9px max(12px,env(safe-area-inset-right)) 9px max(12px,env(safe-area-inset-left));flex:none}.brand{display:flex;align-items:center;gap:9px;min-width:0;margin-right:auto}.logo{width:35px;height:35px;display:grid;place-items:center;background:linear-gradient(145deg,#66c6c0,#218e8a);color:#fff;border-radius:12px;box-shadow:inset 0 1px 1px #ffffff80,0 3px 0 #075a60;font-weight:900;font-size:19px}.brand b{display:block;font-size:15px;line-height:1.15}.brand small{color:#b4c5d8;font-size:10px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;background:white;color:var(--ink);padding:9px 12px;font-weight:750;min-height:35px;box-shadow:inset 0 0 0 1px var(--line),0 2px 0 #dae2ec;white-space:nowrap}.btn.primary{background:linear-gradient(#3975ca,#285ca9);color:#fff;box-shadow:0 3px 0 #1c4484}.btn.dark{background:#ffffff16;color:white;box-shadow:inset 0 0 0 1px #ffffff35}.btn.alert{background:#fce6eb;color:#a5253a;box-shadow:inset 0 0 0 1px #f5bcc7,0 2px 0 #e9c2cb}.btn.green{background:#e2f4ed;color:#096745;box-shadow:inset 0 0 0 1px #bce6d4,0 2px 0 #c6e5d7}.btn.small{padding:6px 9px;min-height:31px;font-size:12px}.btn.icon{min-width:35px;padding:6px 9px}.btn.outline{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-.summary{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#f9fbff;border-bottom:1px solid var(--line);flex:none;overflow-x:auto}.kpis{display:flex;gap:7px;flex:1;min-width:max-content}.kpi{display:flex;align-items:center;gap:7px;padding:6px 9px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 0 #e1e7ef;white-space:nowrap;font-size:11px;color:var(--muted)}.kpi strong{font-size:19px;line-height:1;color:var(--ink)}.kpi.warn strong{color:var(--red)}.kpi.ok strong{color:var(--teal)}.kpi.click{cursor:pointer}.tabs{display:flex;gap:3px;align-items:center;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}.tab{background:transparent;border-radius:8px;padding:7px 12px;color:var(--muted);font-size:12px;font-weight:750;white-space:nowrap}.tab.active{background:#e8f0fb;color:#285ba3;box-shadow:inset 0 0 0 1px #d2e0f4}.tabs .space{flex:1}.search{width:150px;min-width:85px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#f7f9fc;font-size:12px}.status{display:flex;align-items:center;gap:6px;font-size:11px;padding:5px 12px;background:#f2f6fa;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap;overflow:auto;flex:none}.dot{display:inline-block;width:8px;height:8px;background:#9aa8b8;border-radius:50%;margin-right:4px}.dot.good{background:#18a185}.dot.bad{background:#d34856}.dot.wait{background:#dc941a}.source-btn{background:transparent;color:inherit;padding:1px 2px;font:inherit;font-weight:650}.legend{display:flex;gap:10px;margin-left:auto;align-items:center}.swatch{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:4px}.swatch.n{background:#537bb9}.swatch.b{background:#299b9a}.swatch.r{background:#df6678}.swatch.g{background:#26a26e}
+.summary{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#f9fbff;border-bottom:1px solid var(--line);flex:none;overflow-x:auto}.kpis{display:flex;gap:7px;flex:1;min-width:max-content}.kpi{display:flex;align-items:center;gap:7px;padding:6px 9px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 0 #e1e7ef;white-space:nowrap;font-size:11px;color:var(--muted)}.kpi strong{font-size:19px;line-height:1;color:var(--ink)}.kpi.warn strong{color:var(--red)}.kpi.ok strong{color:var(--teal)}.kpi.click{cursor:pointer}.tabs{display:flex;gap:3px;align-items:center;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}.tab{background:transparent;border-radius:8px;padding:7px 12px;color:var(--muted);font-size:12px;font-weight:750;white-space:nowrap}.tab.active{background:#e8f0fb;color:#285ba3;box-shadow:inset 0 0 0 1px #d2e0f4}.status{display:flex;align-items:center;gap:6px;font-size:11px;padding:5px 12px;background:#f2f6fa;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap;overflow:auto;flex:none}.dot{display:inline-block;width:8px;height:8px;background:#9aa8b8;border-radius:50%;margin-right:4px}.dot.good{background:#18a185}.dot.bad{background:#d34856}.dot.wait{background:#dc941a}.source-btn{background:transparent;color:inherit;padding:1px 2px;font:inherit;font-weight:650}.legend{display:flex;gap:10px;margin-left:auto;align-items:center}.swatch{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:4px}.swatch.n{background:#537bb9}.swatch.b{background:#299b9a}.swatch.r{background:#df6678}.swatch.g{background:#26a26e}
 .gridwrap{flex:1;overflow:auto;overscroll-behavior:contain;position:relative;min-height:0;padding:0 10px 10px;scrollbar-width:thin}.schedule{width:max-content;min-width:100%;border-spacing:5px 6px;table-layout:fixed}.schedule th{font-size:11px;color:#5a6b81;text-align:center;font-weight:800;white-space:nowrap}.schedule thead th{position:sticky;top:0;z-index:5;background:#e8eef6;padding:7px 5px;border-radius:7px;min-width:110px;box-shadow:0 1px 0 #d6e0ec}.schedule thead th:first-child{left:0;z-index:8;min-width:96px;width:96px;text-align:left;padding-left:8px;background:#dbe5f1}.schedule tbody th{position:sticky;left:0;z-index:4;text-align:left;background:#f5f8fc;border:1px solid #dce5ef;border-radius:9px;padding:7px 8px;width:96px;min-width:96px;max-width:125px;white-space:normal;box-shadow:2px 0 5px #13244114}.rowtitle{display:block;font-size:13px;color:var(--ink);font-weight:850;word-break:break-word}.rowtype{display:block;font-size:10px;color:var(--muted);margin-top:2px}.schedule td{vertical-align:top;padding:0;min-width:110px;width:126px;max-width:155px}.slot-empty{min-height:51px;border:1px dashed #dce4ee;border-radius:9px;background:#f4f7fa;display:grid;place-items:center;color:#aab8c7;font-size:16px}.event{position:relative;display:block;text-align:left;width:100%;min-height:51px;padding:7px 7px 6px 9px;border-radius:9px;box-shadow:0 2px 0 #c9d6e7,0 3px 7px #1e3a5a13;border:1px solid #c6d8ee;border-left:4px solid #537bb9;background:linear-gradient(155deg,#fff,#e3edfa);color:#294a75;overflow-wrap:anywhere}.event+.event{margin-top:5px}.event.birebir{background:linear-gradient(155deg,#fff,#dff3f0);border-color:#bfded9;border-left-color:#289b98;color:#17665f;box-shadow:0 2px 0 #c2dcd7,0 3px 7px #1e3a5a13}.event.absent{border-color:#f0acb8;border-left-color:#d74c60;background:linear-gradient(155deg,#fff4f5,#f9d9df);color:#952b3e;box-shadow:0 2px 0 #e4b8c2}.event.assigned{border-color:#b7dfcb;border-left-color:#25a06e;background:linear-gradient(155deg,#fff,#d7f2e3);color:#176b4c;box-shadow:0 2px 0 #b9dbca}.event.conflict{border:2px solid #d44b52;border-left-width:4px;background:#fff0e0;color:#982b33}.event b{display:block;font-size:12px;font-weight:850;line-height:1.18}.event small{display:block;margin-top:3px;font-size:10px;line-height:1.15;opacity:.88}.event .flag{display:inline-block;font-size:9px;font-weight:850;margin-top:4px;background:#ffffffb5;border-radius:4px;padding:2px 4px}.event.teacherFree{background:linear-gradient(145deg,#fff,#e0f4e9);border-color:#cce5d7;border-left-color:#31a06e;color:#176b4c}.event.teacherUnknown{background:#f6f8fb;border-color:#e2e7ef;border-left-color:#a2aec0;color:#77869a;box-shadow:none}.event.teacherBusy{background:#f6e5e7;border-color:#e7c9ce;border-left-color:#c35c68;color:#953d48}.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:180px;gap:8px;padding:20px;color:var(--muted)}.empty b{font-size:17px;color:var(--ink)}.empty .empty-icon{width:45px;height:45px;border-radius:13px;background:white;box-shadow:var(--shadow);display:grid;place-items:center;font-size:22px;color:#537bb9}
-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;padding:4px 12px;background:#e6edf6;color:#6b7b90;flex:none}.portrait-note{display:none}
+footer{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;padding:4px 12px;background:#e6edf6;color:#6b7b90;flex:none}
 dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 20px));max-height:calc(100dvh - 16px);background:#f8fbff;color:var(--ink);box-shadow:0 20px 80px #0b203d50;overflow:hidden}dialog::backdrop{background:#0b203d99;backdrop-filter:blur(2px)}.dialog-inner{display:flex;flex-direction:column;max-height:calc(100dvh - 16px);min-height:0}.dialog-title{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:white;flex:none}.dialog-title h2{font-size:17px;margin:0;flex:1}.dialog-body{padding:12px 14px;overflow:auto;min-height:0}.dialog-footer{padding:9px 14px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;background:white;flex:none}.panel{background:white;border:1px solid var(--line);border-radius:11px;padding:10px;box-shadow:0 2px 0 #e3e9f0;margin-bottom:8px}.panel h3{margin:0 0 6px;font-size:14px}.tiny{font-size:11px;color:var(--muted)}.muted{color:var(--muted)}.notice{border:1px solid #f0d59e;border-radius:8px;background:#fff7e6;color:#7b5417;padding:8px;margin:6px 0;font-size:12px}.notice.error{border-color:#efbdc5;background:#fff0f2;color:#9c2e42}.notice.good{border-color:#c1e4d2;background:#e9f8ef;color:#176b4c}.listrows{display:grid;gap:6px}.teacher-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);background:white;border-radius:10px;min-height:47px}.teacher-row .avatar{flex:none;width:29px;height:29px;border-radius:9px;background:#e6edf8;color:#345f9b;font-size:11px;font-weight:850;display:grid;place-items:center}.teacher-row .info{flex:1;min-width:0}.teacher-row b{font-size:13px;display:block}.teacher-row small{font-size:10px;display:block;color:var(--muted)}.teacher-row.verified{border-color:#c4e2d0}.teacher-row.unavailable{opacity:.69}.teacher-row input{accent-color:#be344b;width:20px;height:20px;flex:none}.tag{display:inline-block;padding:3px 6px;background:#eef2f7;color:#53677e;border-radius:6px;font-size:10px;font-weight:700;margin:2px}.tag.good{background:#ddf3e7;color:#16714d}.tag.bad{background:#fce4e7;color:#a72c42}.tag.warn{background:#fff0ce;color:#85540b}.tag.blue{background:#e5effd;color:#305ea0}.field{display:flex;gap:8px;align-items:center;margin-bottom:8px}.field input,.field select,select.full,textarea{border:1px solid var(--line);border-radius:9px;padding:8px 9px;background:white}.field input{flex:1;min-width:0}.full{width:100%}textarea{width:100%;resize:vertical;min-height:120px;font-size:13px;line-height:1.5}.assignment-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}.assignment-head h3{margin:0}.assignment-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.assignment-card{background:white;border:1px solid #c7dfd3;border-left:4px solid #2aa170;border-radius:10px;padding:9px}.assignment-card b{display:block;font-size:13px}.assignment-card .times{font-size:11px;color:#46647a}.badgeCount{background:#ffffff33;color:#fff;border-radius:10px;padding:2px 5px;min-width:17px;text-align:center;font-size:10px}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#182e48;color:white;border-radius:10px;padding:12px 18px;z-index:110;max-width:90%;box-shadow:0 4px 20px #0003;font-size:13px}.switch-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.switch-row .btn{flex:0 0 auto}.spacer{flex:1}.pending-list button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;background:#fff3f4;color:#932e3e;border:1px solid #efc5cc;border-radius:8px;margin-top:5px}.source-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.source-grid .panel{margin:0}.source-grid .panel p{margin:4px 0}.loading{animation:pulse 1.1s infinite alternate}@keyframes pulse{from{opacity:.55}to{opacity:1}}
 @media(max-height:510px) and (orientation:landscape){.top{padding-top:6px;padding-bottom:6px}.brand b{font-size:13px}.logo{width:30px;height:30px;border-radius:9px}.brand small{font-size:9px}.btn{min-height:30px;padding:6px 9px;font-size:12px}.summary{padding:5px 10px;gap:6px}.kpi{padding:4px 7px;gap:5px;font-size:10px}.kpi strong{font-size:16px}.tabs{padding:3px 10px}.tab{padding:5px 9px;font-size:11px}.status{padding:3px 10px;font-size:10px}.schedule{border-spacing:4px 4px}.schedule th{font-size:10px}.schedule thead th{min-width:96px;padding:5px}.schedule td{min-width:96px;width:111px}.schedule thead th:first-child,.schedule tbody th{min-width:80px;width:80px}.event,.slot-empty{min-height:44px}.event{padding:5px 5px 5px 7px}.event b{font-size:11px}.event small{font-size:9px}.schedule tbody th{padding:5px}.rowtitle{font-size:12px}footer{padding:2px 10px;font-size:9px}.dialog-title{padding:7px 12px}.dialog-body{padding:8px 12px}.dialog-footer{padding:6px 12px}}
-@media(orientation:portrait) and (max-width:600px){.portrait-note{display:block;color:#6f8398;font-size:10px}.brand b{font-size:12px}.brand small{font-size:9px}.top{gap:5px;padding:7px}.top .btn{padding:7px 8px;font-size:11px}.logo{display:none}.summary{padding:6px;gap:5px}.kpi{padding:5px}.tabs{overflow:auto;padding:4px}.tab{padding:6px 8px}.search{width:88px}.legend{display:none}.assignment-grid,.source-grid{grid-template-columns:1fr}footer{font-size:9px}.btn .wide-label{display:none}}
+@media(orientation:portrait) and (max-width:600px){.brand b{font-size:12px}.brand small{font-size:9px}.top{gap:5px;padding:7px}.top .btn{padding:7px 8px;font-size:11px}.logo{display:none}.summary{padding:6px;gap:5px}.kpi{padding:5px}.tabs{overflow:auto;padding:4px}.tab{padding:6px 8px}.legend{display:none}.assignment-grid,.source-grid{grid-template-columns:1fr}footer{font-size:9px}.btn .wide-label{display:none}}
 
 .summary{gap:14px;padding:10px 14px;background:#fff;border-bottom:1px solid #d9e3ee;flex-wrap:wrap;overflow:visible}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-width:0;gap:7px;flex:1 1 340px}.kpi{justify-content:center;gap:6px;padding:8px 9px;min-height:44px;background:#f4f7fc;border:1px solid #dce5f1;box-shadow:none;border-radius:11px;line-height:1.05;white-space:normal}.kpi strong{font-size:21px;flex:none}.kpi span{font-weight:700;font-size:11px}.kpi.warn{background:#fff1f3;border-color:#f2d2d8;color:#9d3045}.kpi.ok{background:#eaf8f3;border-color:#cae9de;color:#086b61}
-.landscape-note{display:none}.settings-heading{font-size:15px;margin:0 0 8px}.teacher-row .btn{flex:none}.gridwrap{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}.schedule{table-layout:fixed}.schedule td,.schedule thead th{min-width:112px}.schedule tbody th,.schedule thead th:first-child{min-width:96px}.event small{font-size:11px}.rowtype{font-size:11px}.tabs{overflow-x:auto;scrollbar-width:none}.tabs .search{flex:none}
+.settings-heading{font-size:15px;margin:0 0 8px}.teacher-row .btn{flex:none}.gridwrap{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}.schedule{table-layout:fixed}.schedule td,.schedule thead th{min-width:112px}.schedule tbody th,.schedule thead th:first-child{min-width:96px}.event small{font-size:11px}.rowtype{font-size:11px}.tabs{overflow-x:auto;scrollbar-width:none}
 @media (max-width:750px){.summary{padding:6px 8px;gap:7px}.kpis{flex-basis:310px;gap:5px}.kpi{padding:5px 4px;gap:4px;min-height:37px}.kpi strong{font-size:17px}.kpi span{font-size:10px}.top{gap:6px}.top .btn{font-size:11px;padding:6px 8px}.brand b{font-size:12px}.brand small{font-size:10px}}
 @media (orientation:portrait) and (max-width:600px){.top{flex-wrap:wrap}.brand{flex:1 1 100%;margin-right:0}.top .btn{flex:1}.top .btn.icon{flex:0 0 35px}.kpis{flex-basis:100%}.kpi{flex-direction:column;min-height:44px}.kpi span{font-size:10px}.gridwrap{padding:0 5px 5px}.schedule td,.schedule thead th{min-width:112px}.teacher-row{flex-wrap:wrap}.teacher-row .info{min-width:100px}}
-@media (orientation:landscape) and (max-height:510px){.landscape-note{display:inline}.top{padding:4px max(9px,env(safe-area-inset-right)) 4px max(9px,env(safe-area-inset-left));gap:6px}.summary{padding:4px 8px;gap:7px;flex-wrap:nowrap}.kpis{flex:1 1 0;gap:4px}.kpi{min-height:33px;padding:3px 4px;gap:4px}.kpi strong{font-size:16px}.kpi span{font-size:10px}.gridwrap{padding:0 5px 5px}.schedule td,.schedule thead th{min-width:110px;width:116px}.schedule tbody th,.schedule thead th:first-child{min-width:84px;width:84px}.event b{font-size:12px}.event small{font-size:10px}.schedule th{font-size:11px}.tabs .search{width:105px}.tabs .space{min-width:0}.status{gap:5px}.legend{display:none}.source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (orientation:landscape) and (max-height:510px){.top{padding:4px max(9px,env(safe-area-inset-right)) 4px max(9px,env(safe-area-inset-left));gap:6px}.summary{padding:4px 8px;gap:7px;flex-wrap:nowrap}.kpis{flex:1 1 0;gap:4px}.kpi{min-height:33px;padding:3px 4px;gap:4px}.kpi strong{font-size:16px}.kpi span{font-size:10px}.gridwrap{padding:0 5px 5px}.schedule td,.schedule thead th{min-width:110px;width:116px}.schedule tbody th,.schedule thead th:first-child{min-width:84px;width:84px}.event b{font-size:12px}.event small{font-size:10px}.schedule th{font-size:11px}.status{gap:5px}.legend{display:none}.source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (orientation:landscape) and (max-width:620px){.kpi{flex-direction:column;gap:2px;min-height:35px}.kpi strong{font-size:15px}.kpi span{font-size:9px}.brand .logo{display:none}.top .btn{padding:5px 7px}.top .brand b{font-size:11px}}
 
 /* Tarih ve gün: tek kart, sabit hizalama. */
@@ -47,45 +47,82 @@ dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 20px));
 .decision-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .toast{display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border:1px solid #d6e1ed;border-left:4px solid var(--teal);border-radius:12px;box-shadow:0 10px 32px #14243c30;max-width:min(460px,90vw);font-weight:650}
 .toast::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--teal)}
-/* Ekonomik renkli, metin tabanlı A4 görev raporu. */
+/* Arama, mobilde sekmelerden bağımsız ve erişilebilir. */
+.searchbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:6px 12px;background:white;border-bottom:1px solid var(--line)}
+.searchfield{display:flex;align-items:center;gap:7px;border:1px solid #cbd9e8;background:#f5f8fc;border-radius:10px;padding:0 8px;flex:0 1 360px;min-width:0;color:var(--muted)}
+.searchfield>span{font-size:22px;line-height:1}
+.searchfield:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px #315aa520}
+.search{width:100%;min-width:0;line-height:1.3;min-height:34px;font-size:13px;border:0;background:transparent;outline:none;padding:7px 0;color:var(--ink)}
+.search:focus-visible{outline:none}.search::-webkit-search-cancel-button{-webkit-appearance:none}
+#clearSearch{flex:none;background:transparent;border-radius:6px;min-width:30px;min-height:30px;font-size:20px;color:#526981}
+#programPrint{flex:none;color:var(--blue)}
+@media (orientation:portrait) and (max-width:600px){
+ .top .brand{flex:1 1 100%;display:flex;justify-content:flex-start}.top .btn{min-height:37px;padding:6px 8px}
+ .summary{gap:5px;padding:6px 8px}.kpi{padding:4px 2px;min-height:39px}.kpi strong{font-size:17px}
+ .tabs{gap:3px;padding:4px 7px}.tab{min-height:33px;padding:7px 9px}
+ .searchbar{padding:5px 8px;gap:6px}.searchfield{flex:1 1 auto;gap:4px;padding:0 6px}.search{font-size:16px;min-height:38px}.search::placeholder{font-size:12px}
+ #programPrint{font-size:11px;min-height:40px;padding:7px 8px}
+ .dateBox .btn{min-height:34px}.gridwrap{padding:0 4px 5px}
+}
+@media (orientation:landscape) and (max-height:510px){.searchbar{padding:3px 8px}.search{min-height:27px;padding:4px 0}.searchfield>span{font-size:18px}#programPrint{min-height:28px;font-size:11px}}
+/* Tek çıktı altyapısı: görev yazısı dikey, ders programı yatay. */
 .print-preview{position:fixed;inset:0;background:#eef2f8;z-index:100;overflow:auto;color:#14243c}
 .print-toolbar{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #d9e3ee;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px}
 .print-toolbar .tiny{margin-right:auto}
 .report{width:min(210mm,100%);margin:16px auto;padding:13mm;background:#fff;color:#1a2d45;box-shadow:0 5px 24px #14243c15;font:11pt/1.4 Arial,"Segoe UI",sans-serif}
-.report-header{border-bottom:2px solid #087e78;padding-bottom:10px;margin-bottom:13px}
-.report-brand{color:#087e78;font-size:10pt;font-weight:bold;letter-spacing:1px}
-.report h1{font-size:20pt;margin:5px 0 4px;line-height:1.2}
+.report-header{border-top:4px solid #087e78;border-bottom:1px solid #9bbdbb;padding:15px 0 12px;margin-bottom:20px;break-after:avoid;page-break-after:avoid}
+.report-brand{color:#087e78;font-size:10pt;font-weight:bold;letter-spacing:1.1px}
+.report h1{font-size:21pt;margin:5px 0 4px;line-height:1.2;letter-spacing:-.3px}
 .report-date{font-size:11pt;color:#4c6177}
-.report-summary{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.report-summary span{border:1px solid #cfdbe5;border-radius:5px;padding:6px 9px;font-size:10pt}
-.report h2{font-size:13pt;margin:17px 0 6px;break-after:avoid;page-break-after:avoid}
+.task-sheet{border:1px solid #c6d8df;border-radius:9px;overflow:visible}
 .report table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt}
-.report th,.report td{border-bottom:1px solid #d7e0e8;padding:7px 5px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.report th,.report td{border-bottom:1px solid #d7e0e8;padding:10px 7px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}
 .report th{color:#245d65;background:#f0f5f6;font-weight:bold;border-bottom:1px solid #779ba0}
 .report tr{break-inside:avoid;page-break-inside:avoid}
 .report thead{display:table-header-group}
-.report .report-note{font-size:9pt;color:#526981;margin:12px 0 0}
-.report .report-warn{color:#89530b;font-weight:bold}
-.report .report-ok{color:#176b4c;font-weight:bold}
-@media(max-width:600px){.report{padding:14px;margin:0;overflow-x:auto}.report table{font-size:8pt}.report th,.report td{padding:5px 3px}.report h1{font-size:17pt}}
-@page{size:A4 portrait;margin:13mm}
+.task-sheet tr:last-child td{border-bottom:none}
+.task-sheet td:last-child{font-weight:bold;color:#17645f}
+.report-signature{margin:36px 2px 0 auto;width:min(76mm,100%);text-align:center;padding:9px 0 0;border-top:1px solid #92a4b1;color:#294154;font-size:10pt;font-weight:bold;break-inside:avoid;page-break-inside:avoid}
+.report-signature span{display:block;font-weight:normal;font-size:9pt;color:#526981}
+.report.program-report{width:min(297mm,100%);padding:10mm}
+.program-report .report-header{padding:10px 0 9px;margin-bottom:12px}
+.program-report h1{font-size:18pt}
+.program-band+.program-band{margin-top:18px}
+.program-table{border:1px solid #bdcdd5}
+.program-table th,.program-table td{padding:5px 4px;border:1px solid #d0dce2;vertical-align:top;font-size:8.5pt}
+.program-table thead th{background:#e7f1f0;text-align:center;white-space:nowrap;font-size:8pt}
+.program-table tbody th{background:#f5f8fa;color:#233b50;text-align:left;font-size:9pt}
+.program-table tbody th small{display:block;font-size:7.5pt;color:#607487;font-weight:normal}
+.program-table td{background:#fff}
+.program-entry{padding:2px 1px;line-height:1.25;overflow-wrap:anywhere}
+.program-entry+.program-entry{border-top:1px dashed #c7d6df;padding-top:4px;margin-top:3px}
+.program-entry b{display:block;font-size:8.5pt}
+.program-entry span{display:block;font-size:8pt;color:#4a6071}
+.program-entry.replacement b{color:#17645f}.program-entry.uncovered b{color:#9b2c40}
+.program-entry.review b{color:#85540b}
+.program-empty{text-align:center;color:#a1b0ba}
+@media(max-width:600px){.report,.report.program-report{padding:14px;margin:0}.report h1{font-size:17pt}.task-sheet{overflow-x:auto}.task-sheet table{font-size:8pt}.task-sheet th,.task-sheet td{padding:7px 4px}.program-band{overflow-x:auto}.program-table{min-width:650px}.print-toolbar{padding:8px}.print-toolbar .tiny{order:3;flex-basis:100%}}
 @media print{
  html:has(body.report-open),body.report-open{height:auto!important;overflow:visible!important;margin:0!important;padding:0!important;background:#fff!important}
  body.report-open>*:not(#printPreview){display:none!important}
  #printPreview{display:block!important;position:static!important;inset:auto!important;overflow:visible!important;background:white!important}
  #printPreview[hidden]{display:none!important}
  .print-toolbar{display:none!important}
- .report{width:100%;max-width:none;margin:0;padding:0;overflow:visible;box-shadow:none;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .report-header,.report-summary{break-inside:avoid;page-break-inside:avoid}
- .report table{font-size:9pt}
- .report th,.report td{padding:7px 5px}
+ .report,.report.program-report{width:100%;max-width:none;margin:0;padding:0;overflow:visible;box-shadow:none;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .report-header,.report-signature{break-inside:avoid;page-break-inside:avoid}
+ .task-sheet,.program-band{overflow:visible!important}
+ .task-sheet table{font-size:10pt}
+ .task-sheet th,.task-sheet td{padding:9px 6px}
+ .program-table{min-width:0!important}
+ .program-band+.program-band{margin-top:0;break-before:page;page-break-before:always}
 }
 </style>
+<style id="reportPageStyle">@page{size:A4 portrait;margin:13mm}</style>
 </head>
 <body>
 <div class="app">
 <header class="top">
-  <div class="brand"><div class="logo" aria-hidden="true">F</div><div><b>Fenomen • Görevlendirme</b><small>Günlük ders kontrolü · v1.03</small></div></div>
+  <div class="brand"><div class="logo" aria-hidden="true">F</div><div><b>Fenomen • Görevlendirme</b><small>Günlük ders kontrolü · v1.04</small></div></div>
   <button class="btn dark icon" id="refresh" title="Verileri yenile" aria-label="Verileri yenile">↻</button>
   <button class="btn alert" id="absentBtn">＋ Gelmeyen <span class="badgeCount" id="absentCount">0</span></button>
   <button class="btn primary" id="assignmentsBtn">Görevler <span class="badgeCount" id="taskCount">0</span></button>
@@ -96,21 +133,22 @@ dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 20px));
   <div class="kpis" id="kpis"></div>
 </section>
 <nav class="tabs" aria-label="Görünüm">
-  <button class="tab active" data-view="all">Tümü</button><button class="tab" data-view="normal">Sınıflar</button><button class="tab" data-view="birebir">Birebir</button><button class="tab" data-view="teachers">Öğretmenler</button><button class="tab" data-view="pending">Açık dersler</button><span class="space"></span><input class="search" type="search" id="search" placeholder="Ara…" aria-label="Sınıf veya öğretmen ara">
+  <button class="tab active" data-view="all">Tümü</button><button class="tab" data-view="normal">Sınıflar</button><button class="tab" data-view="birebir">Birebir</button><button class="tab" data-view="teachers">Öğretmenler</button><button class="tab" data-view="pending">Açık dersler</button>
 </nav>
+<div class="searchbar"><div class="searchfield"><span aria-hidden="true">⌕</span><input class="search" type="search" id="search" placeholder="Sınıf, öğretmen veya ders ara…" aria-label="Sınıf, öğretmen veya ders ara"><button id="clearSearch" type="button" aria-label="Aramayı temizle" hidden>×</button></div><button class="btn outline" id="programPrint" type="button" title="Tüm günlük programı yatay A4 olarak yazdır">▤ Program PDF</button></div>
 <div class="status" id="status"><span class="loading">Veriler hazırlanıyor…</span></div>
 <main class="gridwrap" id="grid" aria-live="polite"></main>
-<footer><span>Ferhat Karagöz · v1.03</span><span class="portrait-note">Yatay görünüm önerilir.</span><span class="landscape-note">Tabloyu yana kaydırın</span><span>Veri tabanı kayıtları</span></footer>
+<footer><span>Ferhat Karagöz · v1.04</span><span>Veri tabanı kayıtları</span></footer>
 </div>
 <dialog id="dialog"><div class="dialog-inner"><div class="dialog-title"><h2 id="dialogTitle"></h2><button class="btn icon" id="closeDialog" aria-label="Kapat">×</button></div><div class="dialog-body" id="dialogBody"></div><div class="dialog-footer" id="dialogFooter"></div></div></dialog>
 <dialog id="decisionDialog" aria-labelledby="decisionTitle" aria-describedby="decisionText"><form class="decision-content" id="decisionForm"><div id="decisionIcon" class="decision-icon" aria-hidden="true">!</div><h2 id="decisionTitle"></h2><p id="decisionText"></p><input id="decisionInput" type="tel" inputmode="tel" aria-label="Telefon numarası" hidden><div class="decision-actions"><button type="button" class="btn outline" id="decisionCancel">Vazgeç</button><button type="submit" class="btn primary" id="decisionAccept">Onayla</button></div></form></dialog>
-<div id="printPreview" class="print-preview" role="dialog" aria-modal="true" aria-label="Görev raporu önizleme" hidden><div class="print-toolbar"><button class="btn outline" id="reportBack">‹ Görevlere dön</button><span class="tiny">PDF için yazdırma ekranında PDF olarak kaydet seçeneğini kullanın.</span><button class="btn primary" id="reportPrint">PDF / Yazdır</button></div><article class="report" id="reportContent"></article></div>
+<div id="printPreview" class="print-preview" role="dialog" aria-modal="true" aria-label="PDF önizleme" hidden><div class="print-toolbar"><button class="btn outline" id="reportBack">‹ Görevlere dön</button><span class="tiny">PDF için yazdırma ekranında PDF olarak kaydet seçeneğini kullanın.</span><button class="btn primary" id="reportPrint">PDF / Yazdır</button></div><article class="report" id="reportContent"></article></div>
 <div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
-/* v1.03 — Ferhat Karagöz. Kaynak programlar salt okunur; uygulama kayıtları ayrı veri tabanı alanında. */
+/* v1.04 — Ferhat Karagöz. Kaynak programlar salt okunur; uygulama kayıtları ayrı veri tabanı alanında. */
 const $=id=>document.getElementById(id);
-const VERSION='1.03';
+const VERSION='1.04';
 const CFG={normalSheet:'1OeDI5rQvWXP6s5OhgRFrh1dThnBMmA9mrCjgYuk1Qtw',groupSheet:'1oJGMO7FOPV4U86peeA63lmMk-wVCKsfWuyw2yefMweg',groupDb:'https://odevfeno-default-rtdb.europe-west1.firebasedatabase.app',analysisDb:'https://odeme-37f3e-default-rtdb.europe-west1.firebasedatabase.app'};
 const RECORD_PATH='ders_programi';
 const DAYS=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
@@ -342,7 +380,7 @@ function availabilityState(t,slot){
  if(!current)return {state:'unknown',label:'Müsaitlik kaydı güncel değil'};
  ranges.sort((a,b)=>a.start-b.start);let end=slot.start;
  for(const r of ranges)if(r.start<=end&&r.end>end)end=r.end;
- return end>=slot.end?{state:'free',label:'Birebir Ata: müsait'}:{state:'unknown',label:ranges.length?'Veri tabanı müsaitliği dersin tamamını kapsamıyor':'Bu saat için Veri tabanı müsaitlik kaydı yok'};
+ return end>=slot.end?{state:'free',label:'Birebir Ata: müsait'}:ranges.length?{state:'unknown',label:'Veri tabanı müsaitliği dersin tamamını kapsamıyor'}:{state:'unknown',missingSlot:true,label:'Bu saat için Veri tabanı müsaitlik kaydı yok'};
 }
 function targetState(t,slot){
  if(!t||t.unmatched||t.branchConflict||issues.some(i=>i==='Yinelenen öğretmen adı: '+t.name))return {state:'blocked',label:'Öğretmen eşleştirmesi doğrulanmalı'};
@@ -356,13 +394,16 @@ function targetState(t,slot){
  if(unplaced.some(e=>!e.teacher||e.teacher===t.key||getTeacher(e.teacher)?.unmatched)||events.some(e=>e.key!==slot.key&&((!e.teacher||getTeacher(e.teacher)?.unmatched)&&overlap(e,slot)||e.teacher===t.key&&e.conflictingSource)))return {state:'blocked',label:'Bu saat için belirsiz ders kaydı var'};
  if(!live.normal||!live.group||!live.analysis||!live.availability)return {state:'unknown',label:'Ders programı veya müsaitlik kaynakları güncel değil'};
  if(homework)return {state:'homework',label:'Ödev yardımı · '+occupied.map(e=>e.rows.join(', ')).join(' / '),events:occupied};
+ if(available.missingSlot===true)return {state:'manualAvailability',label:available.label};
  return available.state==='free'?{state:'free',label:'Müsait · Çakışma yok'}:available;
 }
+const needsManual=s=>s==='homework'||s==='manualAvailability';
+const canAssignState=s=>s==='free'||needsManual(s);
 function candidates(e){return teachers.filter(t=>t.key!==e.teacher).map(t=>({t,...targetState(t,e),same:!t.branchConflict&&branchKey(t.branch)===branchKey(e.branch)&&!!branchKey(t.branch),load:events.filter(x=>x.key!==e.key&&assignedTeacher(x)===t.key).length})).sort((a,b)=>{
- const score=x=>x.state==='free'?0:x.state==='homework'?1:2;
+ const score=x=>x.state==='free'?0:needsManual(x.state)?1:2;
  return score(a)-score(b)||Number(b.same)-Number(a.same)||a.load-b.load||a.t.name.localeCompare(b.t.name,'tr');
  })}
-function assignmentProblem(e){const a=assigned(e);if(!a)return '';const t=getTeacher(a.teacher);if(!t)return 'Öğretmen artık kaynakta eşleşmiyor';if(isAbsent(a.teacher))return 'Görevlendirilen öğretmen de gelmiyor';if(t.unmatched||t.branchConflict)return 'Öğretmen kimliği doğrulanmalı';const s=targetState(t,e);if(['busy','blocked','unavailable','absent'].includes(s.state))return s.label;if(s.state==='unknown')return 'Müsaitlik yeniden doğrulanmalı';if(s.state==='homework'&&!(a.manual===true&&a.unknownReason===s.label))return 'Ödev yardımı yeniden teyit edilmeli';return ''}
+function assignmentProblem(e){const a=assigned(e);if(!a)return '';const t=getTeacher(a.teacher);if(!t)return 'Öğretmen artık kaynakta eşleşmiyor';if(isAbsent(a.teacher))return 'Görevlendirilen öğretmen de gelmiyor';if(t.unmatched||t.branchConflict)return 'Öğretmen kimliği doğrulanmalı';const s=targetState(t,e);if(['busy','blocked','unavailable','absent'].includes(s.state))return s.label;if(s.state==='unknown')return 'Müsaitlik yeniden doğrulanmalı';if(needsManual(s.state)&&!(a.manual===true&&a.unknownReason===s.label))return s.state==='homework'?'Ödev yardımı yeniden teyit edilmeli':'Müsaitlik manuel olarak teyit edilmeli';return ''}
 function statusFor(e){const a=assigned(e);if(a&&assignmentProblem(e))return 'conflict';if(a)return 'assigned';if(openLesson(e)||e.attendance==='GELMEDI')return 'absent';if(e.invalid||e.conflictingSource)return 'conflict';return e.type==='birebir'?'birebir':''}
 function sourceLabel(k){return {normal:'Yoklama',group:'Birebir Ata',availability:'Müsaitlik',analysis:'Birebir Analiz',records:'Kayıtlar'}[k]}
 function renderStatus(){const status=$('status');status.innerHTML=Object.keys(stateInfo).map(k=>'<button class="source-btn" data-action="sources" title="'+esc(stateInfo[k].text)+'"><span class="dot '+stateInfo[k].state+'"></span>'+sourceLabel(k)+'</button>').join('')+(issues.length?'<button class="source-btn" data-action="sources" style="color:#9c2e42">⚠ '+issues.length+' kontrol</button>':'')+'<div class="legend"><span><i class="swatch n"></i>Normal</span><span><i class="swatch b"></i>Birebir</span><span><i class="swatch r"></i>Açık / sorun</span><span><i class="swatch g"></i>Görev</span></div>';}
@@ -394,7 +435,7 @@ function renderGrid(){const box=$('grid');const left=box.scrollLeft,top=box.scro
  es=events.filter(e=>assignedTeacher(e)===r.key&&rangeKey(e)===slot.key);
  if(es.length)return '<td>'+es.map(e=>eventHtml(e,{teacherView:true})).join('')+'</td>';
  const st=targetState(r.teacher,slot);
- const txt=st.state==='free'?'Müsait':st.state==='absent'?'Gelmiyor':st.state==='unavailable'?'Müsait değil':st.state==='busy'?'Çakışan ders':st.state==='homework'?'Ödev yardımı':st.state==='blocked'?'Kontrol gerekli':'Belirsiz';
+ const txt=st.state==='free'?'Müsait':st.state==='absent'?'Gelmiyor':st.state==='unavailable'?'Müsait değil':st.state==='busy'?'Çakışan ders':st.state==='homework'?'Ödev yardımı':st.state==='manualAvailability'?'Teyit gerekli':st.state==='blocked'?'Kontrol gerekli':'Belirsiz';
  return '<td><button class="event '+(st.state==='free'?'teacherFree':st.state==='absent'||st.state==='unavailable'||st.state==='busy'||st.state==='blocked'?'teacherBusy':'teacherUnknown')+'" data-teacher="'+esc(r.key)+'" data-col="'+i+'"><b>'+txt+'</b><small>'+esc(st.state==='busy'?st.label:st.state==='free'?'Müsaitlik doğrulandı':st.label)+'</small></button></td>'
  }
  es=events.filter(e=>e.type===r.type&&e.rows.includes(r.name)&&rangeKey(e)===slot.key&&(view!=='pending'||openLesson(e)||assigned(e)&&assignmentProblem(e))&&(!q||matches(e)||norm(r.name).includes(q)));
@@ -444,20 +485,22 @@ function showEvent(e){if(!e)return;modalEventKey=e.key;
  if(e.recorded&&e.attendance!=='GELMEDI'){body+='<div class="notice">Bu birebir için yoklama kaydı mevcut. Geçmiş kayıtlar görevlendirme ile değiştirilmez.</div>';showModal('Ders ayrıntısı',body,btn('Kapat','close','primary'),'event');return}
  if(e.start==null||e.end==null||e.conflictingSource){body+='<div class="notice error">Saat veya gün eşleştirmesi doğrulanamadı. Yanlış saate görev verilmemesi için bu dersin kaynak programını düzeltip verileri yenileyin.</div>';showModal('Ders ayrıntısı',body,btn('Kapat','close','primary'),'event');return}
  if(!isAbsent(e.teacher)&&!a&&e.teacher)body+='<div class="notice">Asıl öğretmen gelmiyor olarak işaretlenmemiş. İsterseniz yalnızca bu ders için geçici görevlendirme yapabilirsiniz.</div>';
- const list=candidates(e);const free=list.filter(x=>x.state==='free'),unknown=list.filter(x=>x.state==='homework'),blocked=list.filter(x=>!['free','homework'].includes(x.state));
+ const list=candidates(e);const free=list.filter(x=>x.state==='free'),unknown=list.filter(x=>needsManual(x.state)),blocked=list.filter(x=>!canAssignState(x.state));
  const row=(x,action)=>'<div class="teacher-row '+(x.state==='free'?'verified':action?'':'unavailable')+'"><div class="avatar">'+esc(x.t.name.split(/\s+/).slice(0,2).map(w=>w[0]).join(''))+'</div><div class="info"><b>'+esc(x.t.name)+(x.same?' <span class="tag blue">Aynı branş</span>':'')+'</b><small>'+esc(x.t.branch||'Branş yok')+' · '+x.load+' görev/ders · '+esc(x.label)+'</small></div>'+(action?btn(x.state==='free'?'Ata':'Teyit et',action,x.state==='free'?'green':'small','data-candidate="'+esc(x.t.key)+'"'):'<span class="tag bad">'+(x.state==='absent'?'Gelmiyor':x.state==='unavailable'?'Müsait değil':x.state==='unknown'?'Belirsiz':'Dolu / bloklu')+'</span>')+'</div>';
  body+='<h3 style="font-size:14px;margin:10px 0 6px">Önerilen öğretmenler <span class="tag good">'+free.length+'</span></h3><div class="tiny" style="margin-bottom:6px">Önce aynı branş, ardından günlük ders yükü az olan öğretmenler.</div><div class="listrows">'+(free.length?free.map(x=>row(x,'assign')).join(''):'<div class="notice">Doğrulanmış müsait öğretmen bulunamadı.</div>')+'</div>';
- if(unknown.length)body+='<details style="margin-top:10px" '+(!free.length?'open':'')+'><summary><b>Ödev yardımı · Teyit gerekenler ('+unknown.length+')</b></summary><div class="tiny" style="margin:5px 0">Yalnızca ödev yardımı çakışması olan öğretmenler. Ödev yardımının aksatılmayacağını teyit ederek geçici görev verebilirsiniz.</div><div class="listrows">'+unknown.map(x=>row(x,'assign')).join('')+'</div></details>';
+ if(unknown.length)body+='<details style="margin-top:10px" open><summary><b>Teyit gereken öğretmenler ('+unknown.length+')</b></summary><div class="tiny" style="margin:5px 0">Müsaitlik saati kayıtsız olup ders çakışması olmayan veya yalnızca ödev yardımı bulunan öğretmenler. Uygunluğu teyit ederek geçici görev verebilirsiniz.</div><div class="listrows">'+unknown.map(x=>row(x,'assign')).join('')+'</div></details>';
  if(blocked.length)body+='<details style="margin-top:10px"><summary><b>Uygun olmayanlar ('+blocked.length+')</b></summary><div class="listrows" style="margin-top:6px">'+blocked.map(x=>row(x,'')).join('')+'</div></details>';
  showModal('Geçici görevlendirme',body,(a?btn('Görevi kaldır','removeAssignment','alert'):'')+(original&&!isAbsent(e.teacher)?btn('Asıl öğretmen gelmiyor','markOriginal','outline'):'')+btn('Kapat','close','primary'),'event');
 }
 function currentEvent(){return events.find(e=>e.key===modalEventKey)}
 async function assignTo(tKey){const e=currentEvent(),t=getTeacher(tKey);if(!e||!t)return toast('Ders veya öğretmen bulunamadı. Veriyi yenileyin.');if(e.recorded&&e.attendance!=='GELMEDI'||e.conflictingSource||e.start==null)return toast('Ders görevlendirmeye uygun değil.');
- if(!canWrite())return;const check=targetState(t,e);if(!['free','homework'].includes(check.state))return toast('Görevlendirme yapılamadı: '+check.label);
+ if(!canWrite())return;const check=targetState(t,e);if(!canAssignState(check.state))return toast('Görevlendirme yapılamadı: '+check.label);
  if(check.state==='homework'&&!await confirmAction(t.name+' bu saatte ödev yardımı yapıyor. Ödev yardımının aksatılmadan düzenlendiğini ve öğretmenin görevlendirilebileceğini teyit ediyor musunuz?'))return;
+ if(check.state==='manualAvailability'&&!await confirmAction(t.name+' için '+rangeKey(e)+' saatinde veri tabanı müsaitlik kaydı bulunmuyor. Ders çakışması tespit edilmedi. Öğretmenin bu saat aralığında gerçekten müsait olduğunu ve görevi üstlenebileceğini teyit ediyor musunuz?',{title:'Müsaitliği teyit et',accept:'Teyit et ve ata'}))return;
  if(assigned(e)&&assigned(e).teacher!==tKey&&!await confirmAction('Mevcut görevlendirmeyi '+t.name+' ile değiştirmek istiyor musunuz?'))return;
- const latest=currentEvent(),latestTeacher=getTeacher(tKey);if(!latest||latest.key!==e.key||!latestTeacher||!canWrite()||targetState(latestTeacher,latest).state!==check.state)return toast('Ders veya müsaitlik değişti. Lütfen görevi yeniden inceleyin.');
- const a={teacher:tKey,teacherName:t.name,originalName:e.teacherName,rows:e.rows,lesson:e.lesson,type:e.type,start:e.start,end:e.end,...(check.state==='homework'?{manual:true,unknownReason:check.label}:{})};
+ const latest=currentEvent(),latestTeacher=getTeacher(tKey);if(!latest||latest.key!==e.key||!latestTeacher||!canWrite())return toast('Ders veya müsaitlik değişti. Lütfen görevi yeniden inceleyin.');
+ const afterCheck=targetState(latestTeacher,latest);if(afterCheck.state!==check.state||(needsManual(check.state)&&afterCheck.label!==check.label))return toast('Ders veya müsaitlik değişti. Lütfen görevi yeniden inceleyin.');
+ const a={teacher:tKey,teacherName:t.name,originalName:e.teacherName,rows:e.rows,lesson:e.lesson,type:e.type,start:e.start,end:e.end,...(needsManual(check.state)?{manual:true,unknownReason:check.label}:{})};
  if(!await commit({[dayPath('assign',e.key)]:a}))return;closeModal();render();toast(t.name+' görevlendirildi.');
 }
 async function removeAssignment(key){if(!dayData().assign[key]||!canWrite())return;if(!await confirmAction('Bu tarihe özel görevlendirme kaldırılsın mı?',{danger:true,accept:'Kaldır'}))return;if(!await commit({[dayPath('assign',key)]:null}))return;render();if(activeModal==='event')closeModal();else openAssignments();toast('Görevlendirme kaldırıldı.')}
@@ -465,14 +508,17 @@ function taskEntries(){return Object.entries(dayData().assign).map(([key,a])=>({
 function tasksForMessage(tKey){if(!recordsReady||recordDate!==selected)return [];return taskEntries().filter(x=>(!tKey||x.a.teacher===tKey)&&x.e&&!assignmentProblem(x.e))}
 function message(tKey=''){
  const items=tasksForMessage(tKey);if(!items.length)return '';
- const original=a=>safe(a.originalName)||'Asıl öğretmen bilgisi bulunamadı';
- const originals=[...new Set(items.map(({a})=>original(a)))];
- let start=tKey?'Değerli '+(getTeacher(tKey)?.name||items[0].a.teacherName)+' Öğretmenim,':'Değerli Öğretmenlerimiz,';
- const lines=[start,'','*Açıklama:* '+originals.map(n=>'*'+n+'*').join(', ')+' yerine '+(tKey?'geçici ders görevlendirmeniz yapılmıştır.':'geçici ders görevlendirmeleri yapılmıştır.'),'','*'+formatDate(selected)+'* geçici ders görevlendirmeleri:',''];
- const detail=a=>' | '+(a.rows||[]).join(', ')+' | Yerine: '+original(a);
- if(tKey){for(const {a} of items)lines.push('• *'+rangeKey(a)+'*'+detail(a))}
- else {const groups=new Map();for(const item of items){const key=item.a.teacher;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item)}for(const [key,g] of groups){lines.push('*'+(getTeacher(key)?.name||g[0].a.teacherName)+'*');for(const {a} of g)lines.push('• '+rangeKey(a)+detail(a));lines.push('')}}
- lines.push('','Görevlendirmeler yalnızca belirtilen tarihe aittir. Herhangi bir çakışma veya sorun olması durumunda lütfen bilgi veriniz.','Teşekkür ederim.');
+ const greeting=tKey?'Değerli '+(getTeacher(tKey)?.name||items[0].a.teacherName)+' Öğretmenim,':'Değerli Öğretmenlerimiz,';
+ const groups=new Map();
+ for(const item of items){const name=safe(item.a.originalName);if(!groups.has(name))groups.set(name,[]);groups.get(name).push(item)}
+ const lines=[greeting,'','*'+formatDate(selected)+'*',''];
+ for(const [original,entries] of groups){
+  lines.push(original?'*'+original+'* yerine '+(tKey?'geçici ders görevlendirmeniz yapılmıştır.':'geçici ders görevlendirmeleri yapılmıştır.'):'Asıl öğretmen bilgisi bulunmayan geçici görevler:');
+  if(tKey){for(const {a} of entries)lines.push('• *'+rangeKey(a)+'* | '+(a.rows||[]).join(', '))}
+  else {const recipients=new Map();for(const item of entries){const key=item.a.teacher;if(!recipients.has(key))recipients.set(key,[]);recipients.get(key).push(item)}for(const [key,g] of recipients){lines.push('*'+(getTeacher(key)?.name||g[0].a.teacherName)+'*');for(const {a} of g)lines.push('• '+rangeKey(a)+' | '+(a.rows||[]).join(', '))}}
+  lines.push('');
+ }
+ lines.push('Herhangi bir çakışma veya sorun olması durumunda lütfen bilgi veriniz.','Teşekkür ederim.');
  return lines.join('\n').replace(/\n{3,}/g,'\n\n');
 }
 let messageTeacher='';
@@ -484,37 +530,68 @@ async function deletePhone(key){if(!canWrite()||!await confirmAction('Bu öğret
 async function resetRecords(type){if(!canWrite())return;const label=type==='contacts'?'Tüm kayıtlı öğretmen telefonları':type==='dates'?'Tüm tarihlerdeki gelmeyen öğretmenler ve görevlendirmeler':'Tüm görev, devamsızlık ve telefon kayıtları';if(!await confirmAction(label+' kalıcı olarak silinecek. Devam edilsin mi?',{danger:true,accept:'Kalıcı olarak sil'}))return;const changes=type==='all'?{dates:null,contacts:null}:{[type]:null};if(await commit(changes)){openSources();toast('Seçilen kayıtlar sıfırlandı.')}}
 
 
-function openTaskReport(){
- if(!recordsReady||recordDate!==selected||writing)return toast('Görev kayıtları güncel değil. Verileri yenileyip tekrar deneyin.');
- const tasks=taskEntries(),pending=events.filter(e=>openLesson(e)||assigned(e)&&assignmentProblem(e));
- const pendingSorted=[...pending].sort((a,b)=>(a.start??9999)-(b.start??9999));
- const absent=Object.values(dayData().absent).map(a=>safe(a?.name)).filter(Boolean).sort((a,b)=>a.localeCompare(b,'tr'));
- const row=values=>'<tr>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
- const table=(widths,labels,rows)=>'<table><colgroup>'+widths.map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup><thead><tr>'+labels.map(v=>'<th scope="col">'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
- const taskRows=tasks.map(({a,e,t})=>{
-  const reason=!e?'Kaynak dersi bulunamadı':assignmentProblem(e);
-  const state=reason?'<span class="report-warn">Kontrol gerekli</span><br>'+esc(reason):a.manual?'<span class="report-warn">Manuel teyit</span>':'<span class="report-ok">Görevlendirildi</span>';
-  return row([esc(rangeKey(a)),esc((a.rows||[]).join(', ')),esc(a.lesson)+(a.type==='birebir'?'<br>Birebir':''),esc(a.originalName||'Belirsiz'),esc(t?.name||a.teacherName||'Belirsiz'),state]);
- });
- const pendingRows=pendingSorted.map(e=>row([esc(rangeKey(e)),esc(e.rows.join(', ')),esc(e.lesson),esc(e.teacherName||'Belirsiz'),esc(assigned(e)?assignmentProblem(e):'Görevlendirme bekliyor')]));
- $('reportContent').innerHTML='<header class="report-header"><div class="report-brand">FENOMEN EĞİTİM KURUMLARI</div><h1>Günlük ders görevlendirme raporu</h1><div class="report-date">'+esc(formatDate(selected))+'</div></header>'+
- '<div class="report-summary"><span>Gelmeyen öğretmen: <b>'+Object.keys(dayData().absent).length+'</b></span><span>Geçici görev: <b>'+tasks.length+'</b></span><span>Açık / kontrol: <b>'+pending.length+'</b></span></div>'+
- (absent.length?'<p><b>Gelmeyen öğretmenler:</b> '+esc(absent.join(', '))+'</p>':'')+
- '<h2>Görevlendirmeler</h2>'+(tasks.length?table([13,15,17,19,19,17],['Saat','Sınıf / grup','Ders','Asıl öğretmen','Görevlendirilen','Durum'],taskRows):'<p>Henüz görevlendirme bulunmuyor.</p>')+
- '<h2>Açık dersler / kontrol gerekenler</h2>'+(pending.length?table([15,20,20,20,25],['Saat','Sınıf / grup','Ders','Asıl öğretmen','Durum'],pendingRows):'<p>Açık veya kontrol gereken ders bulunmuyor.</p>')+
- '<p class="report-note">Görevlendirmeler yalnızca belirtilen tarihe aittir. · Fenomen v'+esc(VERSION)+'</p>';
+let reportMode='';
+const reportHeader=(title,date)=>'<header class="report-header"><div class="report-brand">FENOMEN EĞİTİM KURUMLARI</div><h1>'+esc(title)+'</h1><div class="report-date">'+esc(date)+'</div></header>';
+function startReport(mode,html){
+ reportMode=mode;
+ $('reportContent').className='report'+(mode==='program'?' program-report':'');
+ $('reportContent').innerHTML=html;
+ $('reportPageStyle').textContent=mode==='program'?'@page{size:A4 landscape;margin:10mm}':'@page{size:A4 portrait;margin:13mm}';
+ $('reportBack').textContent=mode==='program'?'‹ Programa dön':'‹ Görevlere dön';
+ $('printPreview').setAttribute('aria-label',mode==='program'?'Günlük ders programı önizleme':'Görevlendirme yazısı önizleme');
  closeModal();document.body.classList.add('report-open');document.querySelector('.app').inert=true;$('printPreview').hidden=false;$('printPreview').scrollTop=0;$('reportBack').focus();
 }
-function closeTaskReport(){
- if($('printPreview').hidden)return;
- $('printPreview').hidden=true;document.body.classList.remove('report-open');document.querySelector('.app').inert=false;
- // Görev penceresinin mevcut mesaj taslağı ve seçimi korunur.
- activeModal='tasks';$('dialog').showModal();$('dialogFooter').querySelector('[data-action="printTasks"]')?.focus();
+function openTaskReport(){
+ if(!recordsReady||recordDate!==selected||writing)return toast('Görev kayıtları güncel değil. Verileri yenileyip tekrar deneyin.');
+ const tasks=taskEntries();
+ if(!tasks.length)return toast('PDF hazırlamak için en az bir görevlendirme gerekli.');
+ const rows=tasks.map(({a,t})=>'<tr>'+[rangeKey(a),(a.rows||[]).join(', '),a.lesson+(a.type==='birebir'?' · Birebir':''),a.originalName||'Belirsiz',t?.name||a.teacherName||'Belirsiz'].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');
+ const table='<div class="task-sheet"><table><colgroup><col style="width:15%"><col style="width:17%"><col style="width:22%"><col style="width:23%"><col style="width:23%"></colgroup><thead><tr>'+['Saat','Sınıf / grup','Ders','Asıl öğretmen','Görevlendirilen'].map(v=>'<th scope="col">'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+ startReport('tasks',reportHeader('Günlük ders görevlendirme raporu',formatDate(selected))+table+'<div class="report-signature">Fenomen Eğitim Kurumları<span>Yetkilisi</span></div>');
 }
-$('reportBack').onclick=closeTaskReport;
+function programEntry(e){
+ const a=assigned(e);
+ const unresolved=!!a&&!!assignmentProblem(e);
+ const uncovered=!a&&(openLesson(e)||e.attendance==='GELMEDI');
+ const name=a?(getTeacher(a.teacher)?.name||a.teacherName||'Öğretmen belirsiz'):e.teacherName||'Öğretmen belirsiz';
+ return '<div class="program-entry'+(unresolved?' review':a?' replacement':uncovered?' uncovered':'')+'"><b>'+esc(uncovered?'Atama bekliyor':name)+'</b><span>'+esc(e.lesson+(e.type==='birebir'?' · Birebir':''))+'</span>'+((uncovered||unresolved)?'<span>'+esc(uncovered?name:'Teyit gerekli')+'</span>':'')+'</div>';
+}
+function buildProgramReport(){
+ const header=reportHeader('Günlük ders programı',formatDate(selected)+' · Sınıf ve birebir dersleri');
+ const lessonSlots=[...new Map(events.map(e=>[rangeKey(e),{key:rangeKey(e),start:e.start,end:e.end}])).values()].sort((a,b)=>(a.start??9999)-(b.start??9999)||(a.end??9999)-(b.end??9999));
+ const rows=['normal','birebir'].flatMap(type=>sorted(new Set(events.filter(e=>e.type===type).flatMap(e=>e.rows))).map(name=>({type,name})));
+ if(!lessonSlots.length||!rows.length)return header+'<p>Seçili tarihte ders bulunmuyor.</p>';
+ // Saatleri yatay A4'te okunabilir tutmak için geniş programlar zaman bloklarına ayrılır.
+ const bands=[];const maxSlots=8;
+ for(let i=0;i<lessonSlots.length;i+=maxSlots){
+  const slots=lessonSlots.slice(i,i+maxSlots),keys=new Set(slots.map(c=>c.key));
+  const bandRows=rows.filter(r=>events.some(e=>e.type===r.type&&e.rows.includes(r.name)&&keys.has(rangeKey(e))));
+  const colWidth=slots.length<=3?26:16;
+  const colgroup='<colgroup><col style="width:'+colWidth+'%">'+slots.map(()=>'<col style="width:'+((100-colWidth)/slots.length)+'%">').join('')+'</colgroup>';
+  const head='<thead><tr><th scope="col">Sınıf / grup</th>'+slots.map(c=>'<th scope="col">'+esc(c.key)+'</th>').join('')+'</tr></thead>';
+  const body=bandRows.map(r=>'<tr><th scope="row">'+esc(r.name)+'<small>'+(r.type==='normal'?'Sınıf':'Birebir grubu')+'</small></th>'+slots.map(c=>{const entries=events.filter(e=>e.type===r.type&&e.rows.includes(r.name)&&rangeKey(e)===c.key);return '<td>'+ (entries.length?entries.map(programEntry).join(''):'<div class="program-empty">—</div>')+'</td>'}).join('')+'</tr>').join('');
+  bands.push('<section class="program-band">'+(i?header:'')+'<table class="program-table">'+colgroup+head+'<tbody>'+body+'</tbody></table></section>');
+ }
+ return header+bands.join('');
+}
+function openProgramReport(){
+ if(loading||writing||!recordsReady||recordDate!==selected)return toast('Program ve görev kayıtları güncellenene kadar bekleyin.');
+ if(!raw.normal&&!raw.group&&!events.length)return toast('Ders programı okunamadı. Verileri yenileyin.');
+ if(!live.normal||!live.group||!live.analysis)return toast('Tüm program kaynakları güncel değil. Eksiksiz çıktı için verileri yenileyin.');
+ startReport('program',buildProgramReport());
+}
+function closeReport(){
+ if($('printPreview').hidden)return;
+ const previous=reportMode;reportMode='';
+ $('printPreview').hidden=true;document.body.classList.remove('report-open');document.querySelector('.app').inert=false;
+ $('reportPageStyle').textContent='@page{size:A4 portrait;margin:13mm}';
+ if(previous==='tasks'){activeModal='tasks';$('dialog').showModal();$('dialogFooter').querySelector('[data-action="printTasks"]')?.focus()}
+ else $('programPrint').focus();
+}
+$('reportBack').onclick=closeReport;
+$('programPrint').onclick=openProgramReport;
 $('reportPrint').onclick=()=>{try{if(typeof window.print!=='function')throw Error('Yazdırma desteklenmiyor');window.print()}catch{toast('Yazdırma açılamadı. Dosyayı sistem tarayıcınızda açıp tekrar deneyin.')}};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('printPreview').hidden){e.preventDefault();closeTaskReport()}});
-
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('printPreview').hidden){e.preventDefault();closeReport()}});
 function openAssignments(){messageTeacher='';const tasks=taskEntries(),pending=events.filter(e=>openLesson(e)||assigned(e)&&assignmentProblem(e));let body='<div class="panel"><b>'+esc(formatDate(selected))+'</b><div class="tiny">'+tasks.length+' geçici görev · '+pending.length+' açık/kontrol gereken ders</div></div>';
  if(pending.length){body+='<div class="panel pending-list"><h3>Açık dersler / kontrol</h3>'+pending.map(e=>'<button data-event="'+events.indexOf(e)+'"><span><b>'+esc(rangeKey(e))+' · '+esc(e.rows.join(', '))+'</b><br><small>'+esc(e.teacherName)+' · '+esc(e.lesson)+(assigned(e)?' — '+esc(assignmentProblem(e)):'')+'</small></span><b>İncele ›</b></button>').join('')+'</div>'}
  if(tasks.length){body+='<h3 style="font-size:14px;margin:8px 0">Görevlendirmeler</h3><div class="assignment-grid">'+tasks.map(({key,a,e,t},i)=>'<div class="assignment-card"><b>'+esc(t?.name||a.teacherName)+'</b><div class="times">'+esc(rangeKey(a))+' · '+esc((a.rows||[]).join(', '))+'</div><div class="tiny">'+esc(a.lesson)+(a.type==='birebir'?' · Birebir':'')+'</div><div class="tiny">Asıl: '+esc(a.originalName)+'</div>'+(!e||assignmentProblem(e)?'<span class="tag bad">Kaynak / müsaitlik kontrolü</span>':a.manual?'<span class="tag warn">Manuel teyit</span>':'<span class="tag good">Görevlendirildi</span>')+'<div class="switch-row" style="margin-top:5px">'+(e?btn('Düzenle','editTask','small','data-task="'+i+'"'):'')+btn('Kaldır','deleteTask','small outline','data-task="'+i+'"')+'</div></div>').join('')+'</div>';
@@ -538,7 +615,7 @@ function validateBackup(j){if(j?.format!=='fenomen-gorevlendirme'||!j.dates||typ
 async function importBackup(file){try{const j=JSON.parse(await file.text());if(!validateBackup(j))throw Error('Geçersiz görev yedeği');if(!canWrite()||!await confirmAction('Yedekteki tarihler mevcut görev ve gelmeyen öğretmen kayıtlarının yerini alacak. Devam edilsin mi?',{danger:true,accept:'Yedeği yükle'}))return;const changes=Object.fromEntries(Object.entries(j.dates).map(([date,entry])=>['dates/'+date,encodeDay(entry)]));if(await commit(changes)){openSources();toast('Yedek yüklendi.')}}catch(e){toast('Yedek okunamadı: '+e.message)}}
 
 function changeDate(next){if(writing){$('date').value=selected;return toast('Kayıt işlemi sürüyor.')}if(!/^\d{4}-\d{2}-\d{2}$/.test(next)||Number.isNaN(dateObj(next).getTime()))return;selected=next;recordsReady=false;closeModal();buildModel();render();refreshDay()}
-$('date').addEventListener('change',e=>changeDate(e.target.value));$('prev').onclick=()=>changeDate(addDate(selected,-1));$('next').onclick=()=>changeDate(addDate(selected,1));$('today').onclick=()=>changeDate(todayISO());$('search').oninput=e=>{search=e.target.value;renderGrid()};$('refresh').onclick=refresh;$('absentBtn').onclick=openAbsence;$('assignmentsBtn').onclick=openAssignments;$('settings').onclick=openSources;$('closeDialog').onclick=closeModal;$('dialog').addEventListener('close',()=>{if(!$('dialog').open)activeModal=null});$('dialog').addEventListener('click',e=>{if(e.target===$('dialog'))closeModal()});
+$('date').addEventListener('change',e=>changeDate(e.target.value));$('prev').onclick=()=>changeDate(addDate(selected,-1));$('next').onclick=()=>changeDate(addDate(selected,1));$('today').onclick=()=>changeDate(todayISO());$('search').oninput=e=>{search=e.target.value;$('clearSearch').hidden=!search;renderGrid()};$('clearSearch').onclick=()=>{$('search').value='';search='';$('clearSearch').hidden=true;renderGrid();$('search').focus()};$('refresh').onclick=refresh;$('absentBtn').onclick=openAbsence;$('assignmentsBtn').onclick=openAssignments;$('settings').onclick=openSources;$('closeDialog').onclick=closeModal;$('dialog').addEventListener('close',()=>{if(!$('dialog').open)activeModal=null});$('dialog').addEventListener('click',e=>{if(e.target===$('dialog'))closeModal()});
 document.addEventListener('change',e=>{if(e.target.dataset.absence){if(e.target.checked)absenceDraft.add(e.target.dataset.absence);else absenceDraft.delete(e.target.dataset.absence);const row=e.target.closest('.teacher-row');row.querySelector('.tag')?.remove();if(e.target.checked)row.insertAdjacentHTML('beforeend','<span class="tag bad">Gelmiyor</span>')}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.view){view=b.dataset.view;render();return}
