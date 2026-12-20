@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14243c">
 <meta name="color-scheme" content="light">
-<title>Fenomen • Ders Görevlendirme v1.04</title>
+<title>Fenomen • Ders Görevlendirme v1.05</title>
 <style>
 :root{--navy:#14243c;--navy2:#203957;--bg:#eef2f8;--panel:#fff;--ink:#1a2d45;--muted:#6a7b90;--line:#d9e3ee;--blue:#315aa5;--teal:#087e78;--red:#b83348;--amber:#a86b12;--shadow:0 3px 0 #d9e3ee,0 5px 14px #1a355b0f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font:14px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);height:100dvh;overflow:hidden}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3b9af2;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.55}button:active:not(:disabled){transform:translateY(1px)}[hidden]{display:none!important}.app{height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
@@ -122,7 +122,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 20px));
 <body>
 <div class="app">
 <header class="top">
-  <div class="brand"><div class="logo" aria-hidden="true">F</div><div><b>Fenomen • Görevlendirme</b><small>Günlük ders kontrolü · v1.04</small></div></div>
+  <div class="brand"><div class="logo" aria-hidden="true">F</div><div><b>Fenomen • Görevlendirme</b><small>Günlük ders kontrolü · v1.05</small></div></div>
   <button class="btn dark icon" id="refresh" title="Verileri yenile" aria-label="Verileri yenile">↻</button>
   <button class="btn alert" id="absentBtn">＋ Gelmeyen <span class="badgeCount" id="absentCount">0</span></button>
   <button class="btn primary" id="assignmentsBtn">Görevler <span class="badgeCount" id="taskCount">0</span></button>
@@ -138,7 +138,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 20px));
 <div class="searchbar"><div class="searchfield"><span aria-hidden="true">⌕</span><input class="search" type="search" id="search" placeholder="Sınıf, öğretmen veya ders ara…" aria-label="Sınıf, öğretmen veya ders ara"><button id="clearSearch" type="button" aria-label="Aramayı temizle" hidden>×</button></div><button class="btn outline" id="programPrint" type="button" title="Tüm günlük programı yatay A4 olarak yazdır">▤ Program PDF</button></div>
 <div class="status" id="status"><span class="loading">Veriler hazırlanıyor…</span></div>
 <main class="gridwrap" id="grid" aria-live="polite"></main>
-<footer><span>Ferhat Karagöz · v1.04</span><span>Veri tabanı kayıtları</span></footer>
+<footer><span>Ferhat Karagöz · v1.05</span><span>Veri tabanı kayıtları</span></footer>
 </div>
 <dialog id="dialog"><div class="dialog-inner"><div class="dialog-title"><h2 id="dialogTitle"></h2><button class="btn icon" id="closeDialog" aria-label="Kapat">×</button></div><div class="dialog-body" id="dialogBody"></div><div class="dialog-footer" id="dialogFooter"></div></div></dialog>
 <dialog id="decisionDialog" aria-labelledby="decisionTitle" aria-describedby="decisionText"><form class="decision-content" id="decisionForm"><div id="decisionIcon" class="decision-icon" aria-hidden="true">!</div><h2 id="decisionTitle"></h2><p id="decisionText"></p><input id="decisionInput" type="tel" inputmode="tel" aria-label="Telefon numarası" hidden><div class="decision-actions"><button type="button" class="btn outline" id="decisionCancel">Vazgeç</button><button type="submit" class="btn primary" id="decisionAccept">Onayla</button></div></form></dialog>
@@ -146,9 +146,9 @@ dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 20px));
 <div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
-/* v1.04 — Ferhat Karagöz. Kaynak programlar salt okunur; uygulama kayıtları ayrı veri tabanı alanında. */
+/* v1.05 — Ferhat Karagöz. Kaynak programlar salt okunur; uygulama kayıtları ayrı veri tabanı alanında. */
 const $=id=>document.getElementById(id);
-const VERSION='1.04';
+const VERSION='1.05';
 const CFG={normalSheet:'1OeDI5rQvWXP6s5OhgRFrh1dThnBMmA9mrCjgYuk1Qtw',groupSheet:'1oJGMO7FOPV4U86peeA63lmMk-wVCKsfWuyw2yefMweg',groupDb:'https://odevfeno-default-rtdb.europe-west1.firebasedatabase.app',analysisDb:'https://odeme-37f3e-default-rtdb.europe-west1.firebasedatabase.app'};
 const RECORD_PATH='ders_programi';
 const DAYS=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
@@ -356,8 +356,7 @@ const assigned=e=>dayData().assign[e.key];
 const assignedTeacher=e=>assigned(e)?.teacher||e.teacher;
 const isAbsent=k=>!!dayData().absent[k];
 const openLesson=e=>(!e.recorded||e.attendance==='GELMEDI')&&(isAbsent(e.teacher)||!e.teacher||e.attendance==='GELMEDI')&&(!assigned(e)||!getTeacher(assignedTeacher(e))||isAbsent(assignedTeacher(e)));
-function availabilityState(t,slot){
- const current=live.availability;
+function availabilityDay(t){
  const di=program?.days?.findIndex(d=>norm(d)===norm(dayName(selected)))??-1;
  if(di<0)return {state:'unknown',label:'Birebir Ata müsaitlik gününde kayıt yok'};
  // Önce Birebir Ata'nın gerçek öğretmen ID'sini kullan. Türkçe karakter/boşluk
@@ -369,10 +368,15 @@ function availabilityState(t,slot){
  if(matching.length!==1)return {state:'unknown',label:'Veri tabanı müsaitlik kaydı yok veya eşleşme belirsiz'};
  const key=matching[0];
  if(teachers.some(other=>other.key!==t.key&&[...other.groupAliases,toId(other.name),other.name].some(a=>norm(a)===norm(key))))return {state:'unknown',label:'Veri tabanı öğretmen kimliği birden fazla öğretmenle eşleşiyor'};
- const grid=availability[key],ranges=[];let blocked=false;
+ return {row:availability[key]?.[di]||[]};
+}
+function availabilityState(t,slot){
+ const current=live.availability,day=availabilityDay(t);
+ if(!day.row)return day;
+ const ranges=[];let blocked=false;
  (program.slotLabels||[]).forEach((label,i)=>{
   const r=parseRange(label);if(!r||!overlap(r,slot))return;
-  const flag=grid?.[di]?.[i];
+  const flag=day.row[i];
   if(flag===false)blocked=true;
   if(flag===true)ranges.push(r);
  });
@@ -399,7 +403,25 @@ function targetState(t,slot){
 }
 const needsManual=s=>s==='homework'||s==='manualAvailability';
 const canAssignState=s=>s==='free'||needsManual(s);
-function candidates(e){return teachers.filter(t=>t.key!==e.teacher).map(t=>({t,...targetState(t,e),same:!t.branchConflict&&branchKey(t.branch)===branchKey(e.branch)&&!!branchKey(t.branch),load:events.filter(x=>x.key!==e.key&&assignedTeacher(x)===t.key).length})).sort((a,b)=>{
+// Yalnızca seçili günün açıkça false olan ardışık veri tabanı hücrelerini say.
+function hasUnavailableRun(t){
+ const row=availabilityDay(t).row;
+ if(!row)return false;
+ let consecutive=0;
+ for(let i=0;i<program.slots;i++){
+  consecutive=row[i]===false?consecutive+1:0;
+  if(consecutive>=4)return true;
+ }
+ return false;
+}
+// Dört ardışık müsait değil kaydı yalnızca yeni manuel teyit adaylarını eler.
+function candidateState(t,e){
+ const result=targetState(t,e);
+ return needsManual(result.state)&&hasUnavailableRun(t)
+  ?{state:'blocked',label:'Bu gün veri tabanında art arda en az 4 saat müsait değil'}
+  :result;
+}
+function candidates(e){return teachers.filter(t=>t.key!==e.teacher).map(t=>({t,...candidateState(t,e),same:!t.branchConflict&&branchKey(t.branch)===branchKey(e.branch)&&!!branchKey(t.branch),load:events.filter(x=>x.key!==e.key&&assignedTeacher(x)===t.key).length})).sort((a,b)=>{
  const score=x=>x.state==='free'?0:needsManual(x.state)?1:2;
  return score(a)-score(b)||Number(b.same)-Number(a.same)||a.load-b.load||a.t.name.localeCompare(b.t.name,'tr');
  })}
@@ -479,7 +501,9 @@ function renderAbsence(filter=''){
 }
 async function saveAbsence(){const changes={};const added=[...absenceDraft].filter(k=>!absenceInitial.has(k));for(const k of added)changes[dayPath('absent',k)]={name:getTeacher(k)?.name||k};for(const k of absenceInitial)if(!absenceDraft.has(k))changes[dayPath('absent',k)]=null;if(!await commit(changes))return;closeModal();if(added.length)view='pending';render();toast(added.length?added.length+' öğretmen gelmiyor olarak kaydedildi.':'Gelmeyen öğretmenler güncellendi.')}
 let modalEventKey='';
-function showEvent(e){if(!e)return;modalEventKey=e.key;
+function showEvent(e){if(!e)return;
+ const keepConfirmationOpen=activeModal==='event'&&modalEventKey===e.key&&$('dialog').open&&$('confirmationTeachers')?.open;
+ modalEventKey=e.key;
  const a=assigned(e),original=getTeacher(e.teacher),replacement=a?getTeacher(a.teacher):null,reason=assignmentProblem(e);
  let body='<section class="panel"><div class="assignment-head"><h3>'+esc(e.rows.join(', '))+'</h3><span class="tag '+(e.type==='normal'?'blue':'good')+'">'+(e.type==='normal'?'Normal ders':e.source==='analiz'?'Birebir yoklama kaydı':'Birebir')+'</span></div><p style="margin:6px 0"><b>'+esc(rangeKey(e))+'</b> · '+esc(e.lesson)+'</p><div class="tiny">Asıl öğretmen: <b>'+esc(e.teacherName)+'</b>'+(isAbsent(e.teacher)?' <span class="tag bad">Gelmiyor</span>':'')+'</div>'+(a?'<div class="notice good">Görevlendirilen: <b>'+esc(replacement?.name||a.teacherName||'Eşleşmedi')+'</b>'+(a.manual?' · Manuel teyitli':'')+'</div>':'')+(reason?'<div class="notice error">'+esc(reason)+'</div>':'')+(e.recorded?'<div class="tiny">Birebir Analiz: '+esc(e.attendance==='GELMEDI'?'Öğretmen katılmadı':e.attendance==='GELDI'?'Öğretmen katıldı':'Yoklama kaydı mevcut')+'</div>':'')+'</section>';
  if(e.recorded&&e.attendance!=='GELMEDI'){body+='<div class="notice">Bu birebir için yoklama kaydı mevcut. Geçmiş kayıtlar görevlendirme ile değiştirilmez.</div>';showModal('Ders ayrıntısı',body,btn('Kapat','close','primary'),'event');return}
@@ -488,18 +512,18 @@ function showEvent(e){if(!e)return;modalEventKey=e.key;
  const list=candidates(e);const free=list.filter(x=>x.state==='free'),unknown=list.filter(x=>needsManual(x.state)),blocked=list.filter(x=>!canAssignState(x.state));
  const row=(x,action)=>'<div class="teacher-row '+(x.state==='free'?'verified':action?'':'unavailable')+'"><div class="avatar">'+esc(x.t.name.split(/\s+/).slice(0,2).map(w=>w[0]).join(''))+'</div><div class="info"><b>'+esc(x.t.name)+(x.same?' <span class="tag blue">Aynı branş</span>':'')+'</b><small>'+esc(x.t.branch||'Branş yok')+' · '+x.load+' görev/ders · '+esc(x.label)+'</small></div>'+(action?btn(x.state==='free'?'Ata':'Teyit et',action,x.state==='free'?'green':'small','data-candidate="'+esc(x.t.key)+'"'):'<span class="tag bad">'+(x.state==='absent'?'Gelmiyor':x.state==='unavailable'?'Müsait değil':x.state==='unknown'?'Belirsiz':'Dolu / bloklu')+'</span>')+'</div>';
  body+='<h3 style="font-size:14px;margin:10px 0 6px">Önerilen öğretmenler <span class="tag good">'+free.length+'</span></h3><div class="tiny" style="margin-bottom:6px">Önce aynı branş, ardından günlük ders yükü az olan öğretmenler.</div><div class="listrows">'+(free.length?free.map(x=>row(x,'assign')).join(''):'<div class="notice">Doğrulanmış müsait öğretmen bulunamadı.</div>')+'</div>';
- if(unknown.length)body+='<details style="margin-top:10px" open><summary><b>Teyit gereken öğretmenler ('+unknown.length+')</b></summary><div class="tiny" style="margin:5px 0">Müsaitlik saati kayıtsız olup ders çakışması olmayan veya yalnızca ödev yardımı bulunan öğretmenler. Uygunluğu teyit ederek geçici görev verebilirsiniz.</div><div class="listrows">'+unknown.map(x=>row(x,'assign')).join('')+'</div></details>';
+ if(unknown.length)body+='<details id="confirmationTeachers" style="margin-top:10px"'+(keepConfirmationOpen?' open':'')+'><summary><b>Teyit gereken öğretmenler ('+unknown.length+')</b></summary><div class="tiny" style="margin:5px 0">Müsaitlik saati kayıtsız olup ders çakışması olmayan veya yalnızca ödev yardımı bulunan öğretmenler. Uygunluğu teyit ederek geçici görev verebilirsiniz.</div><div class="listrows">'+unknown.map(x=>row(x,'assign')).join('')+'</div></details>';
  if(blocked.length)body+='<details style="margin-top:10px"><summary><b>Uygun olmayanlar ('+blocked.length+')</b></summary><div class="listrows" style="margin-top:6px">'+blocked.map(x=>row(x,'')).join('')+'</div></details>';
  showModal('Geçici görevlendirme',body,(a?btn('Görevi kaldır','removeAssignment','alert'):'')+(original&&!isAbsent(e.teacher)?btn('Asıl öğretmen gelmiyor','markOriginal','outline'):'')+btn('Kapat','close','primary'),'event');
 }
 function currentEvent(){return events.find(e=>e.key===modalEventKey)}
 async function assignTo(tKey){const e=currentEvent(),t=getTeacher(tKey);if(!e||!t)return toast('Ders veya öğretmen bulunamadı. Veriyi yenileyin.');if(e.recorded&&e.attendance!=='GELMEDI'||e.conflictingSource||e.start==null)return toast('Ders görevlendirmeye uygun değil.');
- if(!canWrite())return;const check=targetState(t,e);if(!canAssignState(check.state))return toast('Görevlendirme yapılamadı: '+check.label);
+ if(!canWrite())return;const check=candidateState(t,e);if(!canAssignState(check.state))return toast('Görevlendirme yapılamadı: '+check.label);
  if(check.state==='homework'&&!await confirmAction(t.name+' bu saatte ödev yardımı yapıyor. Ödev yardımının aksatılmadan düzenlendiğini ve öğretmenin görevlendirilebileceğini teyit ediyor musunuz?'))return;
  if(check.state==='manualAvailability'&&!await confirmAction(t.name+' için '+rangeKey(e)+' saatinde veri tabanı müsaitlik kaydı bulunmuyor. Ders çakışması tespit edilmedi. Öğretmenin bu saat aralığında gerçekten müsait olduğunu ve görevi üstlenebileceğini teyit ediyor musunuz?',{title:'Müsaitliği teyit et',accept:'Teyit et ve ata'}))return;
  if(assigned(e)&&assigned(e).teacher!==tKey&&!await confirmAction('Mevcut görevlendirmeyi '+t.name+' ile değiştirmek istiyor musunuz?'))return;
  const latest=currentEvent(),latestTeacher=getTeacher(tKey);if(!latest||latest.key!==e.key||!latestTeacher||!canWrite())return toast('Ders veya müsaitlik değişti. Lütfen görevi yeniden inceleyin.');
- const afterCheck=targetState(latestTeacher,latest);if(afterCheck.state!==check.state||(needsManual(check.state)&&afterCheck.label!==check.label))return toast('Ders veya müsaitlik değişti. Lütfen görevi yeniden inceleyin.');
+ const afterCheck=candidateState(latestTeacher,latest);if(afterCheck.state!==check.state||(needsManual(check.state)&&afterCheck.label!==check.label))return toast('Ders veya müsaitlik değişti. Lütfen görevi yeniden inceleyin.');
  const a={teacher:tKey,teacherName:t.name,originalName:e.teacherName,rows:e.rows,lesson:e.lesson,type:e.type,start:e.start,end:e.end,...(needsManual(check.state)?{manual:true,unknownReason:check.label}:{})};
  if(!await commit({[dayPath('assign',e.key)]:a}))return;closeModal();render();toast(t.name+' görevlendirildi.');
 }
