@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14243c">
 <meta name="color-scheme" content="light">
-<title>Fenomen • Ders Görevlendirme v1.05</title>
+<title>Fenomen • Ders Görevlendirme v1.06</title>
 <style>
 :root{--navy:#14243c;--navy2:#203957;--bg:#eef2f8;--panel:#fff;--ink:#1a2d45;--muted:#6a7b90;--line:#d9e3ee;--blue:#315aa5;--teal:#087e78;--red:#b83348;--amber:#a86b12;--shadow:0 3px 0 #d9e3ee,0 5px 14px #1a355b0f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font:14px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);height:100dvh;overflow:hidden}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3b9af2;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.55}button:active:not(:disabled){transform:translateY(1px)}[hidden]{display:none!important}.app{height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
@@ -116,13 +116,48 @@ dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 20px));
  .program-table{min-width:0!important}
  .program-band+.program-band{margin-top:0;break-before:page;page-break-before:always}
 }
+/* Öğretmen haftalık programı (yalnızca haftalık modal). */
+.teacher-week-link{display:block;text-align:left;width:100%;padding:2px 0;background:transparent;border-radius:5px;color:var(--blue)}
+.teacher-week-link .rowtitle{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.teacher-week-link:focus-visible{outline-offset:3px}
+#dialog.week-mode{width:min(1280px,calc(100% - 16px))}
+#dialog.week-mode .dialog-body{display:flex;flex-direction:column;gap:8px;padding:12px;overflow:auto}
+.week-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;flex:none}
+.week-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.week-nav strong{font-size:13px;font-variant-numeric:tabular-nums}
+.week-legend{display:flex;flex-wrap:wrap;gap:5px;flex:none}
+.week-key{font-size:11px;font-weight:750;padding:4px 7px;border-radius:5px;border-left:3px solid var(--wc,#a2aec0);background:var(--wb,#eef2f7);color:var(--wt,#506276)}
+.week-key.normal,.week-cell.normal{--wc:#537bb9;--wb:#e3edfa;--wt:#294a75}
+.week-key.birebir,.week-cell.birebir{--wc:#299b9a;--wb:#dff3f0;--wt:#17665f}
+.week-key.extra,.week-cell.extra{--wc:#8057af;--wb:#eee6fa;--wt:#583b85}
+.week-key.free,.week-cell.free{--wc:#26a26e;--wb:#e0f4e9;--wt:#176b4c}
+.week-key.review,.week-cell.review{--wc:#d99c2d;--wb:#fff0ce;--wt:#80540e}
+.week-key.unavailable,.week-cell.unavailable{--wc:#d74c60;--wb:#f9dce1;--wt:#953d48}
+.week-note{margin:0;flex:none}
+.week-scroll{overflow:auto;min-height:100px;max-height:65dvh;border:1px solid var(--line);border-radius:10px;background:#fff;overscroll-behavior:contain}
+.week-table{width:100%;min-width:970px;table-layout:fixed;border-spacing:0;border-collapse:separate;font-size:12px}
+.week-table th,.week-table td{padding:5px;border-bottom:1px solid #e2e9f1;border-right:1px solid #e2e9f1;vertical-align:top;overflow-wrap:anywhere}
+.week-table th{background:#edf2f8;color:#334c68;text-align:center;font-weight:800}
+.week-table thead th{position:sticky;top:0;z-index:2;padding:8px 4px}
+.week-table thead th:first-child,.week-table tbody th{width:91px;position:sticky;left:0;z-index:1;vertical-align:middle}
+.week-table thead th:first-child{z-index:3}
+.week-table thead small{display:block;font-size:11px;color:var(--muted)}
+.week-table .week-current{background:#dce9fb;color:#285ba3}
+.week-alert{display:block;font-size:10px;color:#85540b;margin-top:3px}
+.week-cell{border-left:3px solid var(--wc);background:var(--wb);color:var(--wt);border-radius:6px;padding:7px 6px;min-height:38px;line-height:1.25}
+.week-cell+.week-cell{margin-top:4px}
+.week-cell b,.week-cell small{display:block;overflow-wrap:anywhere}
+.week-cell small{font-size:11px;margin-top:3px}
+.week-dash{display:block;color:#8090a3;text-align:center;padding:10px 0}
+@media(max-width:600px){#dialog.week-mode .dialog-body{padding:8px}.week-nav{gap:4px}.week-nav strong{font-size:11px}.week-table{min-width:940px}.week-scroll{max-height:57dvh}}
+
 </style>
 <style id="reportPageStyle">@page{size:A4 portrait;margin:13mm}</style>
 </head>
 <body>
 <div class="app">
 <header class="top">
-  <div class="brand"><div class="logo" aria-hidden="true">F</div><div><b>Fenomen • Görevlendirme</b><small>Günlük ders kontrolü · v1.05</small></div></div>
+  <div class="brand"><div class="logo" aria-hidden="true">F</div><div><b>Fenomen • Görevlendirme</b><small>Günlük ders kontrolü · v1.06</small></div></div>
   <button class="btn dark icon" id="refresh" title="Verileri yenile" aria-label="Verileri yenile">↻</button>
   <button class="btn alert" id="absentBtn">＋ Gelmeyen <span class="badgeCount" id="absentCount">0</span></button>
   <button class="btn primary" id="assignmentsBtn">Görevler <span class="badgeCount" id="taskCount">0</span></button>
@@ -138,17 +173,17 @@ dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 20px));
 <div class="searchbar"><div class="searchfield"><span aria-hidden="true">⌕</span><input class="search" type="search" id="search" placeholder="Sınıf, öğretmen veya ders ara…" aria-label="Sınıf, öğretmen veya ders ara"><button id="clearSearch" type="button" aria-label="Aramayı temizle" hidden>×</button></div><button class="btn outline" id="programPrint" type="button" title="Tüm günlük programı yatay A4 olarak yazdır">▤ Program PDF</button></div>
 <div class="status" id="status"><span class="loading">Veriler hazırlanıyor…</span></div>
 <main class="gridwrap" id="grid" aria-live="polite"></main>
-<footer><span>Ferhat Karagöz · v1.05</span><span>Veri tabanı kayıtları</span></footer>
+<footer><span>Ferhat Karagöz · v1.06</span><span>Veri tabanı kayıtları</span></footer>
 </div>
-<dialog id="dialog"><div class="dialog-inner"><div class="dialog-title"><h2 id="dialogTitle"></h2><button class="btn icon" id="closeDialog" aria-label="Kapat">×</button></div><div class="dialog-body" id="dialogBody"></div><div class="dialog-footer" id="dialogFooter"></div></div></dialog>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-inner"><div class="dialog-title"><h2 id="dialogTitle"></h2><button class="btn icon" id="closeDialog" aria-label="Kapat">×</button></div><div class="dialog-body" id="dialogBody"></div><div class="dialog-footer" id="dialogFooter"></div></div></dialog>
 <dialog id="decisionDialog" aria-labelledby="decisionTitle" aria-describedby="decisionText"><form class="decision-content" id="decisionForm"><div id="decisionIcon" class="decision-icon" aria-hidden="true">!</div><h2 id="decisionTitle"></h2><p id="decisionText"></p><input id="decisionInput" type="tel" inputmode="tel" aria-label="Telefon numarası" hidden><div class="decision-actions"><button type="button" class="btn outline" id="decisionCancel">Vazgeç</button><button type="submit" class="btn primary" id="decisionAccept">Onayla</button></div></form></dialog>
 <div id="printPreview" class="print-preview" role="dialog" aria-modal="true" aria-label="PDF önizleme" hidden><div class="print-toolbar"><button class="btn outline" id="reportBack">‹ Görevlere dön</button><span class="tiny">PDF için yazdırma ekranında PDF olarak kaydet seçeneğini kullanın.</span><button class="btn primary" id="reportPrint">PDF / Yazdır</button></div><article class="report" id="reportContent"></article></div>
 <div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
-/* v1.05 — Ferhat Karagöz. Kaynak programlar salt okunur; uygulama kayıtları ayrı veri tabanı alanında. */
+/* v1.06 — Ferhat Karagöz. Kaynak programlar salt okunur; uygulama kayıtları ayrı veri tabanı alanında. */
 const $=id=>document.getElementById(id);
-const VERSION='1.05';
+const VERSION='1.06';
 const CFG={normalSheet:'1OeDI5rQvWXP6s5OhgRFrh1dThnBMmA9mrCjgYuk1Qtw',groupSheet:'1oJGMO7FOPV4U86peeA63lmMk-wVCKsfWuyw2yefMweg',groupDb:'https://odevfeno-default-rtdb.europe-west1.firebasedatabase.app',analysisDb:'https://odeme-37f3e-default-rtdb.europe-west1.firebasedatabase.app'};
 const RECORD_PATH='ders_programi';
 const DAYS=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
@@ -449,9 +484,9 @@ function renderGrid(){const box=$('grid');const left=box.scrollLeft,top=box.scro
  return view==='pending'?es.some(e=>(openLesson(e)||assigned(e)&&assignmentProblem(e))&&matches(e)):!q||norm(r.name).includes(q)||es.some(matches)
  });
  }
- if(!columns.length||!rows.length){let title=loading?'Program okunuyor…':!raw.normal&&!raw.group?'Henüz canlı program okunamadı':view==='pending'?'Açık ders bulunmuyor':q?'Aramanıza uygun kayıt yok':'Bu görünümde ders bulunmuyor';let sub=loading?'Kaynaklar tamamlandıkça tablo güncellenecek.':!raw.normal&&!raw.group?'Kaynak bağlantılarını kontrol edin ve verileri yenileyin.':'Seçili tarih veya filtreyi değiştirin.';box.innerHTML='<div class="empty"><div class="empty-icon">▦</div><b>'+esc(title)+'</b><span>'+esc(sub)+'</span>'+(!loading&&!raw.normal&&!raw.group?'<button class="btn" data-action="refresh">Verileri yenile</button>':!loading&&!columns.length&&(raw.normal||raw.group)?'<button class="btn primary" data-action="nextProgram">Sonraki ders gününe geç ›</button>':'')+'</div>';return}
+ if((!columns.length&&view!=='teachers')||!rows.length){let title=loading?'Program okunuyor…':!raw.normal&&!raw.group?'Henüz canlı program okunamadı':view==='pending'?'Açık ders bulunmuyor':q?'Aramanıza uygun kayıt yok':'Bu görünümde ders bulunmuyor';let sub=loading?'Kaynaklar tamamlandıkça tablo güncellenecek.':!raw.normal&&!raw.group?'Kaynak bağlantılarını kontrol edin ve verileri yenileyin.':'Seçili tarih veya filtreyi değiştirin.';box.innerHTML='<div class="empty"><div class="empty-icon">▦</div><b>'+esc(title)+'</b><span>'+esc(sub)+'</span>'+(!loading&&!raw.normal&&!raw.group?'<button class="btn" data-action="refresh">Verileri yenile</button>':!loading&&!columns.length&&(raw.normal||raw.group)?'<button class="btn primary" data-action="nextProgram">Sonraki ders gününe geç ›</button>':'')+'</div>';return}
  const headers='<thead><tr><th>'+(view==='teachers'?'Öğretmen / branş':'Sınıf / grup')+'</th>'+columns.map(c=>'<th scope="col">'+esc(c.key)+'</th>').join('')+'</tr></thead>';
- const body=rows.map(r=>'<tr><th scope="row"><span class="rowtitle">'+esc(r.name)+'</span><span class="rowtype">'+esc(r.sub)+'</span></th>'+columns.map((slot,i)=>{
+ const body=rows.map(r=>'<tr><th scope="row">'+(r.type==='teacher'?'<button class="teacher-week-link" data-action="teacherWeek" data-teacher="'+esc(r.key)+'" aria-label="'+esc(r.name+' haftalık programı')+'"><span class="rowtitle">'+esc(r.name)+'</span><span class="rowtype">'+esc(r.sub)+'</span></button>':'<span class="rowtitle">'+esc(r.name)+'</span><span class="rowtype">'+esc(r.sub)+'</span>')+'</th>'+columns.map((slot,i)=>{
  let es;
  if(r.type==='teacher'){
  es=events.filter(e=>assignedTeacher(e)===r.key&&rangeKey(e)===slot.key);
@@ -467,8 +502,8 @@ function renderGrid(){const box=$('grid');const left=box.scrollLeft,top=box.scro
 }
 function render(){ $('date').value=selected;$('weekday').textContent=dayName(selected);$('refresh').disabled=loading;$('refresh').classList.toggle('loading',loading);document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-pressed',String(b.dataset.view===view))});renderKpis();renderStatus();renderGrid()}
 function btn(label,action,cls='',attrs=''){return '<button class="btn '+cls+'" data-action="'+esc(action)+'" '+attrs+'>'+esc(label)+'</button>'}
-function showModal(title,body,foot='',type=''){activeModal=type;$('dialogTitle').textContent=title;$('dialogBody').innerHTML=body;$('dialogFooter').innerHTML=foot||btn('Kapat','close','primary');if(!$('dialog').open)$('dialog').showModal();$('dialogBody').scrollTop=0}
-function closeModal(){if($('dialog').open)$('dialog').close();activeModal=null}
+function showModal(title,body,foot='',type=''){activeModal=type;$('dialog').classList.toggle('week-mode',type==='week');$('dialogTitle').textContent=title;$('dialogBody').innerHTML=body;$('dialogFooter').innerHTML=foot||btn('Kapat','close','primary');if(!$('dialog').open)$('dialog').showModal();$('dialogBody').scrollTop=0}
+function closeModal(){++weekRequest;if($('dialog').open)$('dialog').close();activeModal=null}
 
 let decisionResolve=null,decisionInputMode=false;
 function askDecision(message,{title='İşlemi onaylayın',accept='Onayla',danger=false,input=false,value=''}={}){
@@ -626,6 +661,97 @@ function openAssignments(){messageTeacher='';const tasks=taskEntries(),pending=e
 }
 async function copyText(text){if(!text)return toast('Mesaj oluşturmak için geçerli bir görevlendirme gerekli.');try{await navigator.clipboard.writeText(text);toast('Mesaj kopyalandı.')}catch{const ta=$('messageText');if(ta){ta.focus();ta.select();try{if(document.execCommand('copy')){toast('Mesaj kopyalandı.');return}}catch{}}toast('Mesajı seçip telefonunuzun Kopyala komutunu kullanın.')}}
 function whatsapp(){const text=$('messageText')?.value.trim();if(!text)return toast('Mesaj boş.');if(!canWrite())return;const url='https://wa.me/'+(messageTeacher?contactFor(messageTeacher):'')+'?text='+encodeURIComponent(text);window.open(url,'_blank','noopener,noreferrer')}
+// Haftalık görünüm: günlük model ve müsaitlik kuralları yeniden kullanılır.
+// Geçici tarih bağlamı yalnızca eşzamanlı model hesaplamasında etkin kalır;
+// ana ekran, veri tabanı kayıtları ve seçili tarih değiştirilmez.
+let weekTeacher=null,weekStart='',weekRequest=0;
+const mondayOf=date=>addDate(date,-((dateObj(date).getUTCDay()+6)%7));
+const shortWeekDate=date=>dateObj(date).toLocaleDateString('tr-TR',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
+function withWeekDay(date,analysis,records,sourceLive,fn){
+ const saved={selected,raw,store,live,teachers,events,issues,columns,classRows,availability,program,unplaced};
+ try{
+  selected=date;raw={normal:saved.raw.normal,group:saved.raw.group,analysis:analysis?{[date]:analysis}:{}};
+  store={dates:{[date]:records||{absent:{},assign:{}}},contacts:saved.store.contacts};
+  live={...sourceLive,analysis:!!analysis,records:!!records};buildModel();return fn();
+ }finally{({selected,raw,store,live,teachers,events,issues,columns,classRows,availability,program,unplaced}=saved)}
+}
+const weekLabels={normal:'Normal ders',birebir:'Birebir',extra:'Ek görev',free:'Müsait',review:'Teyit gerekli',unavailable:'Müsait değil',none:'Program saati yok'};
+function weekCard(kind,title,detail=''){
+ return '<div class="week-cell '+kind+'"><b>'+esc(title)+'</b>'+(detail?'<small>'+esc(detail)+'</small>':'')+'</div>';
+}
+function weeklyDay(date,analysis,records,sourceLive,teacher,slots){
+ return withWeekDay(date,analysis,records,sourceLive,()=>{
+  const t=getTeacher(teacher.key)||{...teacher,unmatched:true};
+  const incomplete=!live.normal||!live.group||!live.availability||!live.analysis||!live.records;
+  const relevant=events.filter(e=>e.teacher===t.key||assignedTeacher(e)===t.key);
+  const orphans=taskEntries().filter(x=>!x.e&&x.a.teacher===t.key);
+  const ownSlots=new Set(columns.map(c=>c.key));
+  for(const {a} of orphans)ownSlots.add(rangeKey(a));
+  const cells=slots.map(slot=>{
+   const exact=relevant.filter(e=>rangeKey(e)===slot.key);
+   const orphan=orphans.filter(x=>rangeKey(x.a)===slot.key);
+   const cards=exact.map(e=>{
+    const a=assigned(e),away=!!a&&a.teacher!==t.key,extra=!!a&&a.teacher===t.key;
+    const overlapOwn=relevant.some(other=>other.key!==e.key&&assignedTeacher(other)===t.key&&overlap(other,e));
+    const problem=a?assignmentProblem(e):'';
+    const flags=[away?'Görev devri: '+(getTeacher(a.teacher)?.name||a.teacherName||'Öğretmen belirsiz'):'',isAbsent(t.key)||e.attendance==='GELMEDI'&&!extra?'Gelmiyor / katılmadı':'',e.invalid||e.conflictingSource?'Ders kaydı belirsiz':'',t.unmatched||t.branchConflict||issues.includes('Yinelenen öğretmen adı: '+t.name)?'Öğretmen eşleştirmesi teyit edilmeli':'',overlapOwn&&!away?'Ders çakışması':'',e.homework&&!extra?'Ödev yardımı · Teyit gerekli':'',problem,incomplete?'Kaynaklar eksik / güncel değil':''].filter(Boolean);
+    const kind=flags.length?'review':extra?'extra':e.type;
+    return weekCard(kind,e.rows.join(', '),[e.lesson,extra?'Ek görev'+(a.manual?' · Manuel teyitli':''):e.type==='normal'?'Normal ders':'Birebir',...flags].filter(Boolean).join(' · '));
+   });
+   for(const {a} of orphan)cards.push(weekCard('review',(a.rows||[]).join(', ')||'Ek görev',[a.lesson,'Ek görev · Kaynak ders bulunamadı'].filter(Boolean).join(' · ')));
+   if(cards.length)return cards.join('');
+   if(slot.start==null)return '<span class="week-dash">—</span>';
+   // Başka saat aralığının çakışması da boşluk olarak gösterilmemeli.
+   const overlapping=relevant.filter(e=>assignedTeacher(e)===t.key&&e.start!=null&&e.end!=null&&overlap(e,slot));
+   if(overlapping.length)return weekCard('review','Çakışan ders',overlapping.map(e=>rangeKey(e)+' · '+e.rows.join(', ')).join(' / '));
+   if(orphans.some(({a})=>overlap(a,slot)))return weekCard('review','Ek görev teyidi','Kaynak ders bulunamadı');
+   if(!ownSlots.has(slot.key))return incomplete?weekCard('review','Teyit gerekli','Gün/saat kaynakları eksik'):'<span class="week-dash" title="Bu gün için program saati yok">—</span>';
+   const s=targetState(t,{...slot,key:null});
+   if(s.state==='absent')return weekCard('unavailable','Gelmiyor',s.label);
+   if(s.state==='unavailable'&&live.availability)return weekCard('unavailable','Müsait değil');
+   if(s.state==='free'&&!incomplete)return weekCard('free','Müsait');
+   return weekCard('review','Teyit gerekli',incomplete?'Kaynaklar eksik / güncel değil'+(s.state==='free'?'':' · '+s.label):s.label);
+  });
+  const missing=[!live.normal?'Normal ders':'',!live.group?'Birebir programı':'',!live.availability?'Müsaitlik':'',!live.analysis?'Birebir analiz':'',!live.records?'Görevlendirme / devamsızlık':''].filter(Boolean);
+  const status=[isAbsent(t.key)?'Gelmiyor':'',missing.length?'Okunamadı: '+missing.join(', '):'',unplaced.some(e=>!e.teacher||e.teacher===t.key||getTeacher(e.teacher)?.unmatched)?'Günü belirsiz ders kaydı':''].filter(Boolean).join(' · ');
+  return {date,cells,status};
+ });
+}
+function weekToolbar(){
+ return '<div class="week-toolbar"><div><b>'+esc(weekTeacher.branch||'Branş bilgisi yok')+'</b><div class="tiny">Haftalık öğretmen programı</div></div><div class="week-nav">'+btn('‹','weekPrev','small','aria-label="Önceki hafta"')+'<strong>'+esc(shortWeekDate(weekStart)+' – '+shortWeekDate(addDate(weekStart,6)))+'</strong>'+btn('›','weekNext','small','aria-label="Sonraki hafta"')+btn('Bu hafta','weekToday','small')+btn('Kayıtları yenile','weekReload','small')+'</div></div>';
+}
+async function openTeacherWeek(key,start){
+ const t=key?getTeacher(key):weekTeacher;if(!t)return;
+ weekTeacher={...t};weekStart=mondayOf(start||selected);
+ const ticket=++weekRequest,teacher=weekTeacher,dates=Array.from({length:7},(_,i)=>addDate(weekStart,i));
+ showModal(teacher.name,weekToolbar()+'<div class="panel" role="status">Haftanın kayıtları okunuyor…</div>',btn('Ana ekrana dön','close','primary'),'week');
+ try{
+  const settingsJob=readDb(CFG.analysisDb,'Birebirlerianaliz/settings/lessonSlots').catch(()=>null);
+  const readJobs=dates.map(async date=>{
+   const [settings,sessions,records]=await Promise.all([settingsJob,readDb(CFG.analysisDb,'Birebirlerianaliz/sessionsByDate/'+date).then(value=>({value})).catch(()=>null),recordRequest('GET','dates/'+date).then(value=>decodeDay(value)).catch(()=>null)]);
+   return {date,analysis:settings!=null&&sessions?trimAnalysis(settings,sessions.value):null,records};
+  });
+  const inputs=await Promise.all(readJobs);
+  if(ticket!==weekRequest||activeModal!=='week'||!$('dialog').open)return;
+  const sourceLive={...live};
+  const allSlots=new Map();
+  for(const d of inputs)withWeekDay(d.date,d.analysis,d.records,sourceLive,()=>{
+   for(const c of columns)allSlots.set(c.key,c);
+   for(const {a} of taskEntries().filter(x=>!x.e&&x.a.teacher===teacher.key))allSlots.set(rangeKey(a),{key:rangeKey(a),start:a.start??null,end:a.end??null});
+  });
+  const slots=[...allSlots.values()].sort((a,b)=>(a.start??9999)-(b.start??9999)||(a.end??9999)-(b.end??9999));
+  const days=inputs.map(d=>weeklyDay(d.date,d.analysis,d.records,sourceLive,teacher,slots));
+  const legend='<div class="week-legend">'+Object.entries(weekLabels).map(([kind,label])=>'<span class="week-key '+kind+'">'+esc(label)+'</span>').join('')+'</div>';
+  const warnings=days.filter(d=>d.status).map(d=>'<li><b>'+esc(dayName(d.date))+':</b> '+esc(d.status)+'</li>').join('');
+  const notice=warnings?'<details class="notice"><summary>Gün bazlı uyarılar ('+days.filter(d=>d.status).length+' gün)</summary><ul>'+warnings+'</ul></details>':'';
+  const head='<thead><tr><th scope="col">Saat</th>'+days.map(d=>'<th scope="col"'+(d.date===todayISO()?' class="week-current"':'')+'>'+esc(dayName(d.date))+'<small>'+esc(d.date.slice(8)+'.'+d.date.slice(5,7))+'</small>'+(d.status?'<span class="week-alert" title="'+esc(d.status)+'">Kontrol / uyarı</span>':'')+'</th>').join('')+'</tr></thead>';
+  const body=slots.map((slot,i)=>'<tr><th scope="row">'+esc(slot.key)+'</th>'+days.map(d=>'<td>'+d.cells[i]+'</td>').join('')+'</tr>').join('');
+  $('dialogBody').innerHTML=weekToolbar()+legend+notice+'<p class="tiny week-note">Normal ve birebir dersleri ana ekranda son okunan haftalık şablondan; analiz, devamsızlık ve ek görevler gün bazında okunur. Şablonu güncellemek için ana ekrandaki yenileme düğmesini kullanın. Boş kayıt müsaitlik anlamına gelmez.</p>'+(slots.length?'<div class="week-scroll" tabindex="0" aria-label="Haftalık tablo, yatay kaydırılabilir"><table class="week-table" aria-label="Haftalık öğretmen programı">'+head+'<tbody>'+body+'</tbody></table></div>':'<div class="panel">'+(warnings?'Program saatleri doğrulanamadı.':'Bu hafta için program saati bulunamadı.')+'</div>');
+ }catch(error){
+  if(ticket===weekRequest&&activeModal==='week'&&$('dialog').open)$('dialogBody').innerHTML=weekToolbar()+'<div class="notice error" role="alert">Haftalık program hazırlanamadı. Yenile düğmesiyle tekrar deneyin.</div>';
+ }
+}
+
 function openTeacherDetail(key,col){const t=getTeacher(key),slot=columns[col];if(!t||!slot)return;const s=targetState(t,slot);const lessons=events.filter(e=>assignedTeacher(e)===key).map(e=>'<div class="teacher-row"><div class="info"><b>'+esc(rangeKey(e))+' · '+esc(e.rows.join(', '))+'</b><small>'+esc(e.lesson)+'</small></div>'+(assigned(e)?'<span class="tag good">Ek görev</span>':'')+'</div>').join('');
  showModal(t.name,'<div class="panel"><b>'+esc(t.branch||'Branş bilinmiyor')+'</b><p>'+esc(slot.key)+' · '+esc(s.label)+'</p></div><h3 style="font-size:14px">Günlük dersleri</h3><div class="listrows">'+(lessons||'<p class="tiny">Programda ders görünmüyor.</p>')+'</div>',btn(isAbsent(key)?'Gelmiyor işaretini kaldır':'Gelmiyor olarak işaretle','toggleTeacherAbsent','alert','data-teacher="'+esc(key)+'"')+btn('Kapat','close','primary'),'teacher');
 }
@@ -647,6 +773,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(b.dataset.teacher&&b.dataset.col!=null){openTeacherDetail(b.dataset.teacher,Number(b.dataset.col));return}
  const action=b.dataset.action;if(!action)return;
  switch(action){
+ case 'teacherWeek':openTeacherWeek(b.dataset.teacher,selected);break;
+ case 'weekPrev':openTeacherWeek(null,addDate(weekStart,-7));break;
+ case 'weekNext':openTeacherWeek(null,addDate(weekStart,7));break;
+ case 'weekToday':openTeacherWeek(null,todayISO());break;
+ case 'weekReload':openTeacherWeek(null,weekStart);break;
  case 'close':closeModal();break;case 'nextProgram':nextProgramDay();break;case 'savePhone':savePhone();break;
  case 'normal':case 'birebir':case 'pending':view=action;render();break;
  case 'sources':openSources();break;case 'absence':case 'absent':openAbsence();break;case 'saveAbsence':saveAbsence();break;case 'tasks':openAssignments();break;
