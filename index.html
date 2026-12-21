@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14243c">
 <meta name="color-scheme" content="light">
-<title>Fenomen • Ders Görevlendirme v1.06</title>
+<title>Fenomen • Ders Görevlendirme v1.07</title>
 <style>
 :root{--navy:#14243c;--navy2:#203957;--bg:#eef2f8;--panel:#fff;--ink:#1a2d45;--muted:#6a7b90;--line:#d9e3ee;--blue:#315aa5;--teal:#087e78;--red:#b83348;--amber:#a86b12;--shadow:0 3px 0 #d9e3ee,0 5px 14px #1a355b0f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font:14px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);height:100dvh;overflow:hidden}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3b9af2;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.55}button:active:not(:disabled){transform:translateY(1px)}[hidden]{display:none!important}.app{height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
@@ -140,13 +140,13 @@ dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 20px));
 .week-table th,.week-table td{padding:5px;border-bottom:1px solid #e2e9f1;border-right:1px solid #e2e9f1;vertical-align:top;overflow-wrap:anywhere}
 .week-table th{background:#edf2f8;color:#334c68;text-align:center;font-weight:800}
 .week-table thead th{position:sticky;top:0;z-index:2;padding:8px 4px}
-.week-table thead th:first-child,.week-table tbody th{width:91px;position:sticky;left:0;z-index:1;vertical-align:middle}
-.week-table thead th:first-child{z-index:3}
 .week-table thead small{display:block;font-size:11px;color:var(--muted)}
 .week-table .week-current{background:#dce9fb;color:#285ba3}
 .week-alert{display:block;font-size:10px;color:#85540b;margin-top:3px}
 .week-cell{border-left:3px solid var(--wc);background:var(--wb);color:var(--wt);border-radius:6px;padding:7px 6px;min-height:38px;line-height:1.25}
 .week-cell+.week-cell{margin-top:4px}
+.week-slot+.week-slot{margin-top:8px}
+.week-time{font-size:11px;font-weight:800;color:#334c68;font-variant-numeric:tabular-nums;margin:0 0 3px 2px}
 .week-cell b,.week-cell small{display:block;overflow-wrap:anywhere}
 .week-cell small{font-size:11px;margin-top:3px}
 .week-dash{display:block;color:#8090a3;text-align:center;padding:10px 0}
@@ -158,7 +158,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 20px));
 <body>
 <div class="app">
 <header class="top">
-  <div class="brand"><div class="logo" aria-hidden="true">F</div><div><b>Fenomen • Görevlendirme</b><small>Günlük ders kontrolü · v1.06</small></div></div>
+  <div class="brand"><div class="logo" aria-hidden="true">F</div><div><b>Fenomen • Görevlendirme</b><small>Günlük ders kontrolü · v1.07</small></div></div>
   <button class="btn dark icon" id="refresh" title="Verileri yenile" aria-label="Verileri yenile">↻</button>
   <button class="btn alert" id="absentBtn">＋ Gelmeyen <span class="badgeCount" id="absentCount">0</span></button>
   <button class="btn primary" id="assignmentsBtn">Görevler <span class="badgeCount" id="taskCount">0</span></button>
@@ -174,7 +174,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 20px));
 <div class="searchbar"><div class="searchfield"><span aria-hidden="true">⌕</span><input class="search" type="search" id="search" placeholder="Sınıf, öğretmen veya ders ara…" aria-label="Sınıf, öğretmen veya ders ara"><button id="clearSearch" type="button" aria-label="Aramayı temizle" hidden>×</button></div><button class="btn outline" id="programPrint" type="button" title="Tüm günlük programı yatay A4 olarak yazdır">▤ Program PDF</button></div>
 <div class="status" id="status"><span class="loading">Veriler hazırlanıyor…</span></div>
 <main class="gridwrap" id="grid" aria-live="polite"></main>
-<footer><span>Ferhat Karagöz · v1.06</span><span>Veri tabanı kayıtları</span></footer>
+<footer><span>Ferhat Karagöz · v1.07</span><span>Veri tabanı kayıtları</span></footer>
 </div>
 <dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-inner"><div class="dialog-title"><h2 id="dialogTitle"></h2><button class="btn icon" id="closeDialog" aria-label="Kapat">×</button></div><div class="dialog-body" id="dialogBody"></div><div class="dialog-footer" id="dialogFooter"></div></div></dialog>
 <dialog id="decisionDialog" aria-labelledby="decisionTitle" aria-describedby="decisionText"><form class="decision-content" id="decisionForm"><div id="decisionIcon" class="decision-icon" aria-hidden="true">!</div><h2 id="decisionTitle"></h2><p id="decisionText"></p><input id="decisionInput" type="tel" inputmode="tel" aria-label="Telefon numarası" hidden><div class="decision-actions"><button type="button" class="btn outline" id="decisionCancel">Vazgeç</button><button type="submit" class="btn primary" id="decisionAccept">Onayla</button></div></form></dialog>
@@ -182,9 +182,9 @@ dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 20px));
 <div class="toast" id="toast" hidden role="status"></div>
 <script>
 'use strict';
-/* v1.06 — Ferhat Karagöz. Kaynak programlar salt okunur; uygulama kayıtları ayrı veri tabanı alanında. */
+/* v1.07 — Ferhat Karagöz. Kaynak programlar salt okunur; uygulama kayıtları ayrı veri tabanı alanında. */
 const $=id=>document.getElementById(id);
-const VERSION='1.06';
+const VERSION='1.07';
 const CFG={normalSheet:'1OeDI5rQvWXP6s5OhgRFrh1dThnBMmA9mrCjgYuk1Qtw',groupSheet:'1oJGMO7FOPV4U86peeA63lmMk-wVCKsfWuyw2yefMweg',groupDb:'https://odevfeno-default-rtdb.europe-west1.firebasedatabase.app',analysisDb:'https://odeme-37f3e-default-rtdb.europe-west1.firebasedatabase.app'};
 const RECORD_PATH='ders_programi';
 const DAYS=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
@@ -346,20 +346,20 @@ function trimAnalysis(settings,sessions){
  return {slots:arr(settings).map(s=>({id:safe(s.id),start:safe(s.start),end:safe(s.end),active:s.active!==false})),sessions:arr(sessions).filter(s=>s&&typeof s==='object').map(s=>({sessionId:safe(s.sessionId),teacherId:safe(s.teacherId),teacherName:safe(s.teacherName),branch:safe(s.brans),group:safe(s.group),slotLabel:safe(s.slotLabel),slotId:safe(s.slotId),attendance:s.teacherAttendance==='GELMEDI'?'GELMEDI':s.teacherAttendance==='GELDI'?'GELDI':'',homework:s.homeworkHelp===true||s.scheduleMeta?.homeworkHelp===true})),readAt:Date.now()};
 }
 function pruneMemory(){const dates=Object.keys(raw.analysis).sort().reverse();for(const d of dates.slice(18))delete raw.analysis[d]}
-async function refresh(){if(writing)return toast('Kayıt işlemi sürüyor.');const serial=++requestSerial,day=selected;loading=true;recordsReady=false;mark('records','wait','Kayıtlar okunuyor…');setRefreshing();const recordsJob=syncRecords();
- const active=()=>serial===requestSerial;
- const done=()=>{if(active()){buildModel();render();pruneMemory();if(activeModal==='event'){const e=currentEvent();if(e)showEvent(e);else closeModal()}else if(activeModal==='tasks'&&!writing)openAssignments()}};
- const normalJob=(async()=>{try{const [t,s,l]=await Promise.all(['Ogretmenler','DersProgrami','DersSaatleri'].map(tab=>fetchSheet(CFG.normalSheet,tab)));if(!active())return;raw.normal=trimNormal(t,s,l);mark('normal','good','Google E-Tablolar okundu')}catch(e){if(active())mark('normal','bad',(raw.normal?'Önceki okuma · ':'')+(e.message||'Bağlantı hatası'))}done()})();
- const groupJob=(async()=>{
+async function readNormalSnapshot(){
+ const [t,s,l]=await Promise.all(['Ogretmenler','DersProgrami','DersSaatleri'].map(tab=>fetchSheet(CFG.normalSheet,tab)));
+ return trimNormal(t,s,l);
+}
+async function readGroupSnapshot(previous={}){
   // Birebir Ata'nın kaydettiği yalnızca öğretmen verisini, program ve atamalardan
   // bağımsız iste. Bir kaynak hatası müsaitlik okumasını engellemesin.
   const [t,p,a,v]=await Promise.allSettled([
    fetchSheet(CFG.groupSheet,'Ogretmenler'),readDb(CFG.groupDb,'program'),
    readDb(CFG.groupDb,'atamapath'),readDb(CFG.groupDb,'availability/teachers')
   ]);
-  if(!active())return;
   const value=r=>{if(r.status==='rejected')throw r.reason;return r.value};
-  const previous=raw.group||{},next={...previous};let freshProgram=null;
+  const next={...previous};let freshProgram=null;
+  const status={};const mark=(key,state,text)=>{status[key]={state,text}};
   try{freshProgram=trimGroupProgram(value(p));next.program=freshProgram;
    if(JSON.stringify(previous.program)!==JSON.stringify(freshProgram))next.availability=null;
   }catch(e){mark('availability','bad','Gün/saat programı: '+(e.message||'Okunamadı'))}
@@ -378,9 +378,20 @@ async function refresh(){if(writing)return toast('Kayıt işlemi sürüyor.');co
     mark('availability','good','Müsaitlik kayıtları · '+Object.keys(current.teachers).length+' öğretmen · '+current.yes+' uygun / '+current.no+' uygun değil');
    }catch(e){mark('availability','bad',(next.availability?'Önceki okuma · ':'')+'Müsaitlik kayıtları: '+(e.message||'Bağlantı hatası'))}
   }
-  raw.group=next;done();
+ return {group:next,status};
+}
+const readAnalysisSettings=()=>readDb(CFG.analysisDb,'Birebirlerianaliz/settings/lessonSlots');
+const readAnalysisSessions=date=>readDb(CFG.analysisDb,'Birebirlerianaliz/sessionsByDate/'+date);
+async function refresh(){if(writing)return toast('Kayıt işlemi sürüyor.');const serial=++requestSerial,day=selected;loading=true;recordsReady=false;mark('records','wait','Kayıtlar okunuyor…');setRefreshing();const recordsJob=syncRecords();
+ const active=()=>serial===requestSerial;
+ const done=()=>{if(active()){buildModel();render();pruneMemory();if(activeModal==='event'){const e=currentEvent();if(e)showEvent(e);else closeModal()}else if(activeModal==='tasks'&&!writing)openAssignments()}};
+ const normalJob=(async()=>{try{const snapshot=await readNormalSnapshot();if(!active())return;raw.normal=snapshot;mark('normal','good','Google E-Tablolar okundu')}catch(e){if(active())mark('normal','bad',(raw.normal?'Önceki okuma · ':'')+(e.message||'Bağlantı hatası'))}done()})();
+ const groupJob=(async()=>{
+  const {group,status}=await readGroupSnapshot(raw.group||{});
+  if(!active())return;
+  raw.group=group;for(const [key,result] of Object.entries(status))mark(key,result.state,result.text);done();
  })();
- const analysisJob=(async()=>{try{const [s,a]=await Promise.all([readDb(CFG.analysisDb,'Birebirlerianaliz/settings/lessonSlots'),readDb(CFG.analysisDb,'Birebirlerianaliz/sessionsByDate/'+day)]);if(!active())return;raw.analysis[day]=trimAnalysis(s,a);mark('analysis','good','Seçili günün kayıtları okundu')}catch(e){if(active())mark('analysis','bad',(raw.analysis[day]?'Önceki okuma · ':'')+(e.message||'Bağlantı hatası'))}done()})();
+ const analysisJob=(async()=>{try{const [s,a]=await Promise.all([readAnalysisSettings(),readAnalysisSessions(day)]);if(!active())return;raw.analysis[day]=trimAnalysis(s,a);mark('analysis','good','Seçili günün kayıtları okundu')}catch(e){if(active())mark('analysis','bad',(raw.analysis[day]?'Önceki okuma · ':'')+(e.message||'Bağlantı hatası'))}done()})();
  await Promise.allSettled([normalJob,groupJob,analysisJob,recordsJob]);if(active()){loading=false;buildModel();render();if(activeModal==='sources')openSources()}
 }
 async function refreshDay(){
@@ -409,14 +420,6 @@ function availabilityDay(t){
 function availabilityState(t,slot){
  const current=live.availability,day=availabilityDay(t);
  if(!day.row)return day;
- // Birleştirilmiş haftalık tabloda Firebase'e ait tam saat eşleşmesi varsa özgün indeksler kullanılır.
- if(Array.isArray(slot.availabilityIndices)&&slot.availabilityIndices.length){
-  if(!current)return {state:'unknown',label:'Müsaitlik kaydı güncel değil'};
-  const flags=slot.availabilityIndices.map(i=>day.row[i]);
-  if(flags.every(f=>f===true))return {state:'free',label:'Birebir Ata: müsait'};
-  if(flags.every(f=>f===false))return {state:'unavailable',label:'Veri tabanı: müsait değil'};
-  return {state:'unknown',label:'Bu saat için müsaitlik kayıtları eksik veya farklı'};
- }
  const ranges=[];let blocked=false;
  (program.slotLabels||[]).forEach((label,i)=>{
   const r=parseRange(label);if(!r||!overlap(r,slot))return;
@@ -480,6 +483,13 @@ function eventHtml(e,{teacherView=false}={}){const a=assigned(e),t=a?getTeacher(
  const sub=teacherView?e.lesson+(a?' · Ek görev':''):e.lesson+(e.group&&e.type==='normal'?' · '+e.group:'');
  return '<button class="event '+(e.type==='birebir'?'birebir ':'')+cls+'" data-event="'+events.indexOf(e)+'" title="'+esc(title+' · '+sub+' · '+rangeKey(e))+'"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small>'+(flag?'<span class="flag">'+esc(flag)+'</span>':'')+'</button>';
 }
+function teacherSlot(t,slot){
+ const lessons=events.filter(e=>assignedTeacher(e)===t.key&&rangeKey(e)===slot.key);
+ if(lessons.length)return {lessons,state:null};
+ const state=targetState(t,slot);
+ const title=({free:'Müsait',absent:'Gelmiyor',unavailable:'Müsait değil',busy:'Çakışan ders',homework:'Ödev yardımı',manualAvailability:'Teyit gerekli',blocked:'Kontrol gerekli'})[state.state]||'Belirsiz';
+ return {lessons,state,title};
+}
 function renderGrid(){const box=$('grid');const left=box.scrollLeft,top=box.scrollTop;const q=norm(search);
  const matches=e=>!q||norm([e.rows.join(' '),e.teacherName,e.lesson,e.group,getTeacher(assignedTeacher(e))?.name].join(' ')).includes(q);
  let rows=[];
@@ -498,10 +508,8 @@ function renderGrid(){const box=$('grid');const left=box.scrollLeft,top=box.scro
  const body=rows.map(r=>'<tr><th scope="row">'+(r.type==='teacher'?'<button class="teacher-week-link" data-action="teacherWeek" data-teacher="'+esc(r.key)+'" aria-label="'+esc(r.name+' haftalık programı')+'"><span class="rowtitle">'+esc(r.name)+'</span><span class="rowtype">'+esc(r.sub)+'</span></button>':'<span class="rowtitle">'+esc(r.name)+'</span><span class="rowtype">'+esc(r.sub)+'</span>')+'</th>'+columns.map((slot,i)=>{
  let es;
  if(r.type==='teacher'){
- es=events.filter(e=>assignedTeacher(e)===r.key&&rangeKey(e)===slot.key);
- if(es.length)return '<td>'+es.map(e=>eventHtml(e,{teacherView:true})).join('')+'</td>';
- const st=targetState(r.teacher,slot);
- const txt=st.state==='free'?'Müsait':st.state==='absent'?'Gelmiyor':st.state==='unavailable'?'Müsait değil':st.state==='busy'?'Çakışan ders':st.state==='homework'?'Ödev yardımı':st.state==='manualAvailability'?'Teyit gerekli':st.state==='blocked'?'Kontrol gerekli':'Belirsiz';
+ const {lessons,state:st,title:txt}=teacherSlot(r.teacher,slot);
+ if(lessons.length)return '<td>'+lessons.map(e=>eventHtml(e,{teacherView:true})).join('')+'</td>';
  return '<td><button class="event '+(st.state==='free'?'teacherFree':st.state==='absent'||st.state==='unavailable'||st.state==='busy'||st.state==='blocked'?'teacherBusy':'teacherUnknown')+'" data-teacher="'+esc(r.key)+'" data-col="'+i+'"><b>'+txt+'</b><small>'+esc(st.state==='busy'?st.label:st.state==='free'?'Müsaitlik doğrulandı':st.label)+'</small></button></td>'
  }
  es=events.filter(e=>e.type===r.type&&e.rows.includes(r.name)&&rangeKey(e)===slot.key&&(view!=='pending'||openLesson(e)||assigned(e)&&assignmentProblem(e))&&(!q||matches(e)||norm(r.name).includes(q)));
@@ -688,37 +696,14 @@ const weekLabels={normal:'Normal ders',birebir:'Birebir',homework:'Ödev yardım
 function weekCard(kind,title,detail=''){
  return '<div class="week-cell '+kind+'"><b>'+esc(title)+'</b>'+(detail?'<small>'+esc(detail)+'</small>':'')+'</div>';
 }
-// İki kaynağın gerçek aralıkları birleşir: aynı başlangıç-bitiş tek satır,
-// farklı aralıklar ayrı satır; kesme, yuvarlama, varsayımsal saat üretme yok.
-const weekKnownRange=e=>Number.isInteger(e.start)&&Number.isInteger(e.end)&&e.end>e.start;
-function combinedWeekSlots(inputs,sourceLive,normalSnapshot,groupSnapshot){
- const map=new Map();
- const put=(r,day,indices=[])=>{
-  if(!weekKnownRange(r))return;
-  const key=rangeKey(r);
-  if(!map.has(key))map.set(key,{key,label:key,start:r.start,end:r.end,days:new Set(),availabilityIndices:[]});
-  const slot=map.get(key);slot.days.add(norm(day));
-  for(const i of indices)if(!slot.availabilityIndices.includes(i))slot.availabilityIndices.push(i);
- };
- const p=groupSnapshot?.program;
- for(const [index,label] of (p?.slotLabels||[]).entries()){
-  const r=parseRange(label);if(r)for(const day of p.days)put(r,day,[index]);
- }
- // Normal yoklama saat kodları kendi programına göre mevcut buildModel ile çözülür.
- // Birebirin gerçek plan/oturum saatleri de (kaynak çakışması yoksa) kaybolmaz.
- for(const d of inputs)withWeekDay(d.date,d.analysis,d.records,sourceLive,normalSnapshot,groupSnapshot,()=>{
-  for(const e of events)if(!e.conflictingSource&&weekKnownRange(e))put(e,dayName(d.date));
- });
- return [...map.values()].sort((a,b)=>a.start-b.start||a.end-b.end);
-}
-function weeklyDay(date,analysis,records,sourceLive,teacher,slots,normalSnapshot,groupSnapshot){
+function weeklyDay(date,analysis,records,sourceLive,teacher,normalSnapshot,groupSnapshot){
  return withWeekDay(date,analysis,records,sourceLive,normalSnapshot,groupSnapshot,()=>{
   const t=getTeacher(teacher.key)||{...teacher,unmatched:true};
   const incomplete=!live.normal||!live.group||!live.availability||!live.analysis||!live.records;
-  const weekDay=norm(dayName(date));
   const relevant=events.filter(e=>e.teacher===t.key||assignedTeacher(e)===t.key);
   const orphans=taskEntries().filter(x=>!x.e&&x.a.teacher===t.key);
-  const known=weekKnownRange;
+  const slots=columns.filter(c=>Number.isInteger(c.start)&&Number.isInteger(c.end)&&c.end>c.start);
+  const known=e=>Number.isInteger(e.start)&&Number.isInteger(e.end)&&e.end>e.start;
   const inSlot=(e,slot)=>known(e)&&overlap(e,slot);
   const eventCard=(e,slot)=>{
    const a=assigned(e),away=!!a&&a.teacher!==t.key,extra=!!a&&a.teacher===t.key;
@@ -726,33 +711,30 @@ function weeklyDay(date,analysis,records,sourceLive,teacher,slots,normalSnapshot
    const problem=a?assignmentProblem(e):'';
    const flags=[away?'Görev devri: '+(getTeacher(a.teacher)?.name||a.teacherName||'Öğretmen belirsiz'):'',isAbsent(t.key)||e.attendance==='GELMEDI'&&!extra?'Gelmiyor / katılmadı':'',e.invalid||e.conflictingSource?'Ders kaydı belirsiz':'',t.unmatched||t.branchConflict||issues.includes('Yinelenen öğretmen adı: '+t.name)?'Öğretmen eşleştirmesi teyit edilmeli':'',overlapOwn&&!away?'Ders çakışması':'',problem,incomplete?'Kaynaklar eksik / güncel değil':''].filter(Boolean);
    const timeNote=!slot||rangeKey(e)!==slot.key?'Gerçek ders saati: '+rangeKey(e):'';
-   return weekCard(e.homework&&!extra?'homework':flags.length?'review':extra?'extra':e.type,e.rows.join(', '),[e.homework&&!extra?'Ödev yardımı':e.lesson,extra?'Ek görev'+(a.manual?' · Manuel teyitli':''):e.homework?'':e.type==='normal'?'Normal ders':'Birebir',timeNote,...flags].filter(Boolean).join(' · '));
+   return weekCard(flags.length?'review':e.homework&&!extra?'homework':extra?'extra':e.type,e.rows.join(', '),[e.homework&&!extra?'Ödev yardımı':e.lesson,extra?'Ek görev'+(a.manual?' · Manuel teyitli':''):e.homework?'':e.type==='normal'?'Normal ders':'Birebir',timeNote,...flags].filter(Boolean).join(' · '));
   };
   const orphanCard=({a})=>weekCard('review',(a.rows||[]).join(', ')||'Ek görev',[a.lesson,'Gerçek görev saati: '+rangeKey(a),'Ek görev · Kaynak ders bulunamadı'].filter(Boolean).join(' · '));
+  // Her gün yalnızca günlük Öğretmenler tablosunun kendi columns dizisini kullanır.
   const cells=slots.map(slot=>{
-   const active=slot.days.has(weekDay);
-   const exact=relevant.filter(e=>known(e)&&rangeKey(e)===slot.key);
-   const cards=exact.map(e=>eventCard(e,slot));
+   const {lessons,state,title}=teacherSlot(t,slot);
+   const cards=lessons.map(e=>eventCard(e,slot));
    for(const x of orphans.filter(x=>known(x.a)&&rangeKey(x.a)===slot.key))cards.push(orphanCard(x));
-   if(cards.length)return cards.join('');
-   if(!active)return incomplete?weekCard('review','Teyit gerekli','Gün/saat kaynakları eksik'):'<span class="week-dash" title="Bu gün bu saat aralığında program tanımlı değil">—</span>';
-   // Bir aralığı başka bir gerçek ders kısmen kapatıyorsa müsait değildir.
-   // Ders kartı sadece kendi gerçek saat satırında yer alır.
-   const occupied=relevant.filter(e=>assignedTeacher(e)===t.key&&inSlot(e,slot));
-   if(occupied.length)return occupied.map(e=>weekCard(e.homework?'homework':e.type,e.homework?'Ödev yardımı':'Ders ile örtüşüyor',rangeKey(e)+' · '+e.rows.join(', '))).join('');
-   if(orphans.some(x=>inSlot(x.a,slot)))return weekCard('review','Ek görev ile örtüşüyor','Kaynak ders bulunamadı');
-   const s=targetState(t,{...slot,key:null});
-   if(s.state==='absent')return weekCard('unavailable','Gelmiyor',s.label);
-   if(s.state==='unavailable'&&live.availability)return weekCard('unavailable','Müsait değil');
-   if(s.state==='free'&&!incomplete&&!orphans.some(x=>!known(x.a)))return weekCard('free','Müsait');
-   return weekCard('review','Teyit gerekli',orphans.some(x=>!known(x.a))?'Saati belirsiz ek görev var':incomplete?'Kaynaklar eksik / güncel değil'+(s.state==='free'?'':' · '+s.label):s.label);
+   if(!cards.length){
+    if(orphans.some(x=>inSlot(x.a,slot)))cards.push(weekCard('review','Ek görev ile örtüşüyor','Kaynak ders bulunamadı'));
+    else if(state.state==='free'&&(incomplete||orphans.some(x=>!known(x.a))))cards.push(weekCard('review','Teyit gerekli',orphans.some(x=>!known(x.a))?'Saati belirsiz ek görev var':'Kaynaklar eksik / güncel değil'));
+    else {
+     const kind=({free:'free',absent:'unavailable',unavailable:'unavailable',busy:'review',homework:'homework'})[state.state]||'review';
+     cards.push(weekCard(kind,title,state.state==='free'?'Müsaitlik doğrulandı':state.label));
+    }
+   }
+   return '<div class="week-slot"><div class="week-time">'+esc(slot.key)+'</div>'+cards.join('')+'</div>';
   });
-  // Doğrulanamayan veya iki kaynaktaki gerçek satırların dışındaki kayıtları ayrıca göster.
-  const outside=relevant.filter(e=>!known(e)||!slots.some(slot=>slot.key===rangeKey(e))).map(e=>eventCard(e,null));
+  // Devredilen dersler ve saat eşleşmesi olmayan kayıtlar ayrı uyarı olarak korunur.
+  const outside=relevant.filter(e=>assignedTeacher(e)!==t.key||!known(e)||!slots.some(slot=>slot.key===rangeKey(e))).map(e=>eventCard(e,null));
   for(const x of orphans.filter(x=>!known(x.a)||!slots.some(slot=>slot.key===rangeKey(x.a))))outside.push(orphanCard(x));
   const missing=[!live.normal?'Normal ders':'',!program?'Firebase gün/saat programı':'',!live.group?'Birebir programı':'',!live.availability?'Müsaitlik':'',!live.analysis?'Birebir analiz':'',!live.records?'Görevlendirme / devamsızlık':''].filter(Boolean);
   const status=[isAbsent(t.key)?'Gelmiyor':'',missing.length?'Okunamadı: '+missing.join(', '):'',unplaced.some(e=>!e.teacher||e.teacher===t.key||getTeacher(e.teacher)?.unmatched)?'Günü belirsiz ders kaydı':''].filter(Boolean).join(' · ');
-  return {date,cells,status,outside};
+  return {date,cells,status,outside,incomplete};
  });
 }
 function weekToolbar(){
@@ -767,20 +749,6 @@ function scheduleWeekRollover(){
  const nextMonday=Date.parse(addDate(weekStart,7)+'T00:00:00+03:00');
  weekRolloverTimer=setTimeout(checkWeekRollover,Math.max(100,nextMonday-Date.now()+100));
 }
-async function readWeekNormal(){
- try{
-  const [t,s,l]=await Promise.all(['Ogretmenler','DersProgrami','DersSaatleri'].map(tab=>fetchSheet(CFG.normalSheet,tab)));
-  return {normal:trimNormal(t,s,l),ready:true};
- }catch{return {normal:raw.normal,ready:false}}
-}
-async function readWeekGroup(){
- const [p,a,v]=await Promise.allSettled([readDb(CFG.groupDb,'program'),readDb(CFG.groupDb,'atamapath'),readDb(CFG.groupDb,'availability/teachers')]);
- let freshProgram=null,assignments=[],freshAvailability=null,assignmentsReady=false;
- try{if(p.status==='fulfilled')freshProgram=trimGroupProgram(p.value)}catch{}
- try{if(a.status==='fulfilled'){assignments=trimGroupAssignments(a.value);assignmentsReady=true}}catch{}
- try{if(freshProgram&&v.status==='fulfilled')freshAvailability=trimAvailability(v.value,freshProgram)}catch{}
- return {group:{teachers:raw.group?.teachers||[],program:freshProgram,assignments,availability:freshAvailability},groupReady:!!freshProgram&&assignmentsReady&&!!raw.group?.teachers?.length,availabilityReady:!!freshAvailability};
-}
 async function openTeacherWeek(key){
  const t=key?getTeacher(key):weekTeacher;if(!t)return;
  weekTeacher={...t};weekStart=mondayOf(todayISO());
@@ -788,27 +756,26 @@ async function openTeacherWeek(key){
  showModal(teacher.name,weekToolbar()+'<div class="panel" role="status">Normal yoklama ve birebir kayıtları okunuyor…</div>',btn('Ana ekrana dön','close','primary'),'week');
  scheduleWeekRollover();
  try{
-  const groupJob=readWeekGroup(),normalJob=readWeekNormal();
-  const settingsJob=readDb(CFG.analysisDb,'Birebirlerianaliz/settings/lessonSlots').catch(()=>null);
+  const groupJob=readGroupSnapshot(),normalJob=readNormalSnapshot().then(normal=>({normal,ready:true})).catch(()=>({normal:null,ready:false}));
+  const settingsJob=readAnalysisSettings().then(value=>({value})).catch(()=>null);
   const readJobs=dates.map(async date=>{
-   const [settings,sessions,records]=await Promise.all([settingsJob,readDb(CFG.analysisDb,'Birebirlerianaliz/sessionsByDate/'+date).then(value=>({value})).catch(()=>null),recordRequest('GET','dates/'+date).then(value=>decodeDay(value)).catch(()=>null)]);
-   return {date,analysis:settings!=null&&sessions?trimAnalysis(settings,sessions.value):null,records};
+   const [settings,sessions,records]=await Promise.all([settingsJob,readAnalysisSessions(date).then(value=>({value})).catch(()=>null),recordRequest('GET','dates/'+date).then(value=>decodeDay(value)).catch(()=>null)]);
+   return {date,analysis:settings&&sessions?trimAnalysis(settings.value,sessions.value):null,records};
   });
   const [weekGroup,weekNormal,inputs]=await Promise.all([groupJob,normalJob,Promise.all(readJobs)]);
   if(ticket!==weekRequest||activeModal!=='week'||!$('dialog').open)return;
   if(weekStart!==mondayOf(todayISO())){openTeacherWeek(null);return}
-  const sourceLive={...live,normal:weekNormal.ready,group:weekGroup.groupReady,availability:weekGroup.availabilityReady};
-  const slots=combinedWeekSlots(inputs,sourceLive,weekNormal.normal,weekGroup.group);
-  const days=inputs.map(d=>weeklyDay(d.date,d.analysis,d.records,sourceLive,teacher,slots,weekNormal.normal,weekGroup.group));
+  const sourceLive={...live,normal:weekNormal.ready,group:weekGroup.status.group?.state==='good',availability:weekGroup.status.availability?.state==='good'};
+  const days=inputs.map(d=>weeklyDay(d.date,d.analysis,d.records,sourceLive,teacher,weekNormal.normal,weekGroup.group));
   const legend='<div class="week-legend">'+Object.entries(weekLabels).map(([kind,label])=>'<span class="week-key '+kind+'">'+esc(label)+'</span>').join('')+'</div>';
   const warnings=days.filter(d=>d.status).map(d=>'<li><b>'+esc(dayName(d.date))+':</b> '+esc(d.status)+'</li>').join('');
   const notice=warnings?'<details class="notice"><summary>Gün bazlı uyarılar ('+days.filter(d=>d.status).length+' gün)</summary><ul>'+warnings+'</ul></details>':'';
   const invalidCount=(weekGroup.group.program?.slotLabels||[]).filter(label=>!parseRange(label)).length;
   const slotNotice=!weekGroup.group.program?'<div class="notice error" role="alert">Firebase birebir saatleri okunamadı. Yalnızca diğer kaynaklarda doğrulanabilen saatler gösteriliyor. Kayıtları yenileyin.</div>':invalidCount?'<div class="notice">'+invalidCount+' Firebase saat etiketi geçersiz; bunlar için saat uydurulmadı.</div>':'';
-  const head='<thead><tr><th scope="col">Saat</th>'+days.map(d=>'<th scope="col"'+(d.date===todayISO()?' class="week-current"':'')+'>'+esc(dayName(d.date))+'<small>'+esc(d.date.slice(8)+'.'+d.date.slice(5,7))+'</small>'+(d.status?'<span class="week-alert" title="'+esc(d.status)+'">Kontrol / uyarı</span>':'')+'</th>').join('')+'</tr></thead>';
-  const body=slots.map((slot,i)=>'<tr><th scope="row">'+esc(slot.label)+'</th>'+days.map(d=>'<td>'+d.cells[i]+'</td>').join('')+'</tr>').join('');
+  const head='<thead><tr>'+days.map(d=>'<th scope="col"'+(d.date===todayISO()?' class="week-current"':'')+'>'+esc(dayName(d.date))+'<small>'+esc(d.date.slice(8)+'.'+d.date.slice(5,7))+'</small>'+(d.status?'<span class="week-alert" title="'+esc(d.status)+'">Kontrol / uyarı</span>':'')+'</th>').join('')+'</tr></thead>';
+  const body='<tr>'+days.map(d=>'<td>'+ (d.cells.length?d.cells.join(''):'<span class="week-dash">'+(d.incomplete?'Program doğrulanamadı':'Program saati yok')+'</span>')+'</td>').join('')+'</tr>';
   const outside=days.filter(d=>d.outside.length).map(d=>'<div class="panel"><h3>'+esc(dayName(d.date)+' · '+shortWeekDate(d.date))+'</h3>'+d.outside.join('')+'</div>').join('');
-  $('dialogBody').innerHTML=weekToolbar()+legend+notice+slotNotice+'<p class="tiny week-note">Saatler normal yoklama ve birebir programının gerçek aralıklarından birleştirilir. Aynı aralık tek satırdır; farklı aralıklar korunur. Müsaitlik Firebase kayıtlarından doğrulanır.</p>'+(slots.length?'<div class="week-scroll" tabindex="0" aria-label="Haftalık tablo, yatay kaydırılabilir"><table class="week-table" aria-label="Haftalık öğretmen programı">'+head+'<tbody>'+body+'</tbody></table></div>':'')+(outside?'<details class="notice" open><summary>Saat eşleşmesi olmayan ders ve görev kayıtları</summary>'+outside+'</details>':'');
+  $('dialogBody').innerHTML=weekToolbar()+legend+notice+slotNotice+'<p class="tiny week-note">Her günün saatleri Öğretmenler ekranındaki günlük programdan alınır. Müsaitlik aynı kayıtlarla doğrulanır.</p>'+('<div class="week-scroll" tabindex="0" aria-label="Haftalık tablo, yatay kaydırılabilir"><table class="week-table" aria-label="Haftalık öğretmen programı">'+head+'<tbody>'+body+'</tbody></table></div>')+(outside?'<details class="notice" open><summary>Devredilen veya saat eşleşmesi olmayan ders ve görev kayıtları</summary>'+outside+'</details>':'');
  }catch(error){
   if(ticket===weekRequest&&activeModal==='week'&&$('dialog').open)$('dialogBody').innerHTML=weekToolbar()+'<div class="notice error" role="alert">Haftalık program hazırlanamadı. Yenile düğmesiyle tekrar deneyin.</div>';
  }
